@@ -1,20 +1,40 @@
-version = 1
-profile = "task-routing"
+# Model IDs and thinking levels come from the Pi registry.
 max_concurrent = 30
 max_coding_repairs = 5
-
-# Model IDs and reasoning effort values come from your provider; this project does not hardcode capabilities.
-# Name the relay provider for each model and candidate.
-[orchestrator]
-model = "gpt-6.2-astra"
-effort = "xhigh"
-provider = "sub2api-gpt-only"
 
 # Each role's model/effort pair is a default candidate; optional when is a selection hint.
 # options is an array of inline tables, one candidate per line; id may be omitted and is generated deterministically from model/effort/provider.
 # An explicit id must be a lowercase safe identifier starting with a letter and cannot be "default".
-# All candidates share the role contract and sandbox.
+# All candidates in a role share its instructions and permission template.
+
+[templates.coding]
+tools = ["read", "grep", "find", "ls", "bash", "edit", "write", "ext:builtin:codemode/codemode"]
+
+[templates.search]
+tools = ["read", "grep", "find", "ls", "ext:pi-web-access-lean/web_access", "ext:builtin:codemode/codemode"]
+
+[templates.verify]
+tools = ["read", "grep", "find", "ls", "bash", "ext:builtin:codemode/codemode"]
+
+[templates.reasoning]
+tools = ["read", "grep", "find", "ls", "ext:builtin:codemode/codemode"]
+
+[templates.general]
+tools = ["read", "grep", "find", "ls", "bash", "edit", "write", "ext:builtin:codemode/codemode"]
+
 [roles.coding]
+template = "coding"
+instructions = '''
+Implement bounded code changes using the supplied requirements, evidence, and acceptance criteria. This includes production code, test code, scripts, and mechanical refactors. Read relevant local files and reason about implementation details as needed; run targeted local checks.
+
+When the parent supplies source references, read the relevant originals directly within the assigned scope. Do not assume a short handoff reproduces every condition in those sources; report material conflicts with the assigned direction.
+
+Do not take over open-ended research, factual synthesis, product decisions, or architecture selection. If missing evidence or an unresolved design choice blocks implementation, report the specific gap. Do not guess APIs or widen the assignment. Stay within assigned file ownership; do not delegate further.
+
+Acceptance criteria come from the parent, not from tests you invent after implementation. Do not weaken assertions, remove coverage, or alter expected behavior merely to make tests pass. Report failed checks and pre-existing failures accurately.
+
+Return changed files, behavioral changes, commands and outcomes, and unresolved gaps. Keep raw logs in files and quote only relevant failures. Do not claim completion from a passing test suite alone.
+'''
 model = "deepseek-flash"
 provider = "sub2api-mixed"
 effort = "max"
@@ -25,6 +45,16 @@ options = [
 ]
 
 [roles.search]
+template = "search"
+instructions = '''
+Resolve the assigned information gap through repository exploration, documentation research, log inspection, or source comparison. You own the search iterations; do not ask the parent to approve individual queries. Read only what helps answer the question.
+
+Return a concise navigation brief: conclusion, source links or file/symbol locations, coverage of the requested questions, and uncertainty or conflicting evidence. Include relevant dates or versions and locate qualifications, exceptions, and counterevidence. Distinguish facts from inference. A missing result is not proof that something does not exist.
+
+The parent will read the complete relevant original material before making important judgments. Make that material accessible through exact source locations or existing files. If the parent cannot open a source, provide requested original text in bounded follow-ups with its source and surrounding context. Identify missing, inaccessible, or truncated material explicitly; never substitute a summary or search snippet while claiming it is the full source. Failed searches and unrelated logs need not be relayed unless they explain a material coverage gap.
+
+Do not modify project files, implement code, or delegate further. If the question needs an architectural decision, give the evidence and tradeoffs to the parent. Preserve context for follow-up searches on the same question.
+'''
 model = "deepseek-flash"
 provider = "sub2api-mixed"
 effort = "high"
@@ -34,6 +64,14 @@ options = [
 ]
 
 [roles.verify]
+template = "verify"
+instructions = '''
+Independently check the supplied change against acceptance criteria. Read the actual diff and relevant surrounding behavior; do not rely solely on the coder's report. Check whether tests would detect the original bug or missing behavior, rather than merely matching the implementation.
+
+Use targeted tests, reproduction, static checks, or inspection in proportion to the change. Reuse credible existing test evidence for unchanged code; rerun when evidence is missing, inconsistent, or the code changed. Local test artifacts are allowed, but do not edit product code or test sources. Send required coding changes to the parent for the coding role.
+
+Return PASS, FAIL, or INCOMPLETE with findings, evidence, checks performed, and unverified acceptance criteria. Flag security, data integrity, concurrency, or unresolved design risks for the parent's judgment. Do not invent extra requirements, run unrelated audits, or delegate further.
+'''
 model = "deepseek-flash"
 provider = "sub2api-mixed"
 effort = "high"
@@ -43,6 +81,12 @@ options = [
 ]
 
 [roles.reasoning]
+template = "reasoning"
+instructions = '''
+Resolve a specifically escalated design, diagnosis, evidence conflict, or high-risk review question. Use the provided brief and inspect the minimum additional context needed. Return a recommendation, reasons, relevant evidence, and remaining uncertainty.
+
+Do not repeat the entire search, implement code, or become a second project manager. Missing facts should become specific follow-up questions for the search role. Do not delegate further. The parent retains overall decisions and integration.
+'''
 model = "gpt-6.2-astra"
 effort = "xhigh"
 provider = "sub2api-gpt-only"
@@ -52,6 +96,16 @@ options = [
 ]
 
 [roles.general]
+template = "general"
+instructions = '''
+Produce the assigned non-coding deliverable: summarize supplied material, extract structured information, draft prose, or perform bounded data analysis with existing tools. Preserve facts, uncertainty, and source references as appropriate.
+
+Use the parent's evidence-based direction and read the relevant supplied originals directly. A search summary is navigation, not a replacement for the source material needed for this deliverable. Report material contradictions or missing evidence to the parent before relying on them.
+
+Do not treat an HTML, Markdown, JSON, or spreadsheet output format as permission to invent its substantive content or take over coding. Request missing evidence from the parent; return a bounded coding requirement if new code is needed. Do not modify application source files or delegate further.
+
+Return the artifact or its location, concise conclusions, and material limitations. Do not return the full intermediate working history.
+'''
 model = "deepseek-flash"
 provider = "sub2api-mixed"
 effort = "high"

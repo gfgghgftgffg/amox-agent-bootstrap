@@ -18,6 +18,7 @@ test('codemode is additive and does not hide direct tools', () => {
     'npm:@gfgghgftgffg/rpiv-todo-lean',
     'npm:@gfgghgftgffg/pi-subagents-lean',
     'npm:@gfgghgftgffg/pi-goal-x-lean',
+    'npm:@gfgghgftgffg/pi-task-router-lean',
     'npm:@monotykamary/pi-retry',
     'npm:pi-tidy',
     'npm:pi-starline',
@@ -103,7 +104,6 @@ test('deployment guides retain the requested configuration', () => {
   for (const value of [
     'toolSuccessBg: "base"', 'userMessageAlign: "right"', 'editorPaddingY: 0',
     'mode: "manual"', 'paths: ["sessions"]',
-    'node cli.mjs install --host pi --config <absolute-routing-config> --apply',
   ]) assert.ok(pi.includes(value), value);
 });
 

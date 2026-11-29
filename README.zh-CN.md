@@ -33,7 +33,7 @@
 完成安装、验证结果，并说明还有哪些事项需要我提供信息或处理。
 ```
 
-[setup_for_pi.md](setup_for_pi.md) 负责安装 Pi 扩展、Skills、Task Router、Python 依赖及 [pi/ 配置模板](pi/README.md)。Pi 需要兼容的 Node.js（当前包要求 `>=22.19`）和 Bash；Agent 会在安装前核对上游版本要求。
+[setup_for_pi.md](setup_for_pi.md) 负责安装 Pi 扩展、Skills、Task Router、Python 依赖及 [pi/ 配置模板](pi/README.md)。需要 Pi `>=1.7.0 <2.0.0`、Node.js `>=22.19` 和 Bash。Agent 会在安装前核对上游版本要求。
 
 ## Pi 默认配置
 
@@ -46,7 +46,7 @@
 | 外观 | 将 Pi 和当前终端都设为 Catppuccin Mocha；使用者自行安装 Maple Mono NF CN 字体并设置 95% 终端不透明度（[外观指南](pi/appearance.zh-CN.md)） |
 | 网页搜索 | 优先走 `exa`，遇到指定可恢复错误时回退到 `sub2api-gpt-only`（`gpt-6.2-sol`） |
 | 回复摘要 | `amox-high-level`，通过 `/hl` 或 `+hl` 按需生成 |
-| Task Router | 通过 `/skill:task-routing` 显式调用；共享规则位于 `<router-checkout>/AGENTS.md`，子角色启用 `skills: true` 与受限 `codemode`，不在 Pi 全局指令中写入 Router 区块 |
+| Task Router | `pi-task-router-lean` 提供 `task_router` 工具、限定工具权限的原生角色模板，以及按需加载的 `/skill:task-routing` 指南。候选模型在 `<agent-dir>/routing.toml` 中配置。 |
 | 持久目标 | `pi-goal-x-lean` 配合 `pi-subagents-lean` 与工作流，仅在执行 `/goal` 时启动 |
 | 会话同步 | `amox-pi-sync`，采用手动模式且仅同步 `sessions` 到[你自己的私有 SSH 仓库](pi/pi-sync-setup.zh-CN.md) |
 | Autoresearch | `pi-autoresearch`（`skills: []`），通过仅显式调用的包装文件与 `/autoresearch` 命令暴露 |

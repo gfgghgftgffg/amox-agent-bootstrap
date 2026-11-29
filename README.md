@@ -34,7 +34,7 @@ complete the installation, verify the results, and report anything
 that still needs my input.
 ```
 
-[setup_for_pi.md](setup_for_pi.md) installs Pi extensions, Skills, Task Router, Python dependencies, and the [pi/ templates](pi/README.md). Pi requires a compatible Node.js runtime (`>=22.19` for current packages) and Bash; the agent verifies current upstream version requirements before installing.
+[setup_for_pi.md](setup_for_pi.md) installs Pi extensions, Skills, Task Router, Python dependencies, and the [pi/ templates](pi/README.md). The guide requires Pi `>=1.7.0 <2.0.0`, Node.js `>=22.19`, and Bash. The agent verifies upstream requirements before installation.
 
 ## Pi defaults
 
@@ -47,7 +47,7 @@ that still needs my input.
 | Appearance | Applies Catppuccin Mocha to both Pi and the active terminal profile; user-installed Maple Mono NF CN font and 95% terminal opacity ([appearance guide](pi/appearance.md)) |
 | Web search | Routes `exa` first, falling back to `sub2api-gpt-only` (`gpt-6.2-sol`) on configured recoverable errors |
 | Reply summaries | `amox-high-level` on demand via `/hl` or `+hl` |
-| Task Router | Explicit `/skill:task-routing` backed by `<router-checkout>/AGENTS.md`, with `skills: true` and scoped `codemode` on child roles and no global Pi Router block |
+| Task Router | `pi-task-router-lean` provides `task_router`, native role templates with scoped tools, and the on-demand `/skill:task-routing` guide. Configure candidates in `<agent-dir>/routing.toml`. |
 | Persistent goals | `pi-goal-x-lean` paired with `pi-subagents-lean` workflows, started only on `/goal` |
 | Session sync | `amox-pi-sync` in manual `sessions`-only mode using [your private SSH repository](pi/pi-sync-setup.md) |
 | Autoresearch | `pi-autoresearch` (`skills: []`) exposed via explicit-only Skill wrappers and `/autoresearch` |

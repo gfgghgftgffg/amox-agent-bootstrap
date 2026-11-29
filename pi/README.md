@@ -20,7 +20,7 @@ Configuration templates and helper files deployed by [setup_for_pi.md](../setup_
 | [autoresearch-skill.md](autoresearch-skill.md) | Render `<agent-dir>/skills/autoresearch-{create,finalize,hooks}/SKILL.md` ([instructions](../setup_for_pi.md#autoresearch-skills)) |
 | [subagents.json](subagents.json) | Copy to `<agent-dir>/subagents.json` |
 | [amox-pi-sync.json](amox-pi-sync.json) | Copy to `<agent-dir>/amox-pi-sync.json`; fill private SSH URL and absolute checkout path |
-| [routing.toml](routing.toml) | Copy to a stable local path and pass to the Task Router installer |
+| [routing.toml](routing.toml) | Deploy to `<agent-dir>/routing.toml` for `pi-task-router-lean`, preserving custom routing settings |
 | [prompts/de-ai.md](prompts/de-ai.md) | Copy to `<agent-dir>/prompts/de-ai.md` and install the [de-ai Skill](../skills/de-ai/SKILL.md) |
 
 ## Interface
@@ -67,6 +67,6 @@ Use [read-sub2api-search-key.cjs](read-sub2api-search-key.cjs) only when the rel
 
 ## Related guides
 
-- Install [Skills](../setup_for_pi.md#3-skills) and generate [Task Router roles](../setup_for_pi.md#5-task-router) via [setup_for_pi.md](../setup_for_pi.md).
+- Follow [setup_for_pi.md](../setup_for_pi.md) to install [Skills](../setup_for_pi.md#3-skills) and configure the [Task Router extension](../setup_for_pi.md#5-task-router).
 - Configure manual session sync with [pi-sync-setup.md](pi-sync-setup.md) ([简体中文](pi-sync-setup.zh-CN.md)). Bootstrap never runs sync transfers.
 - Keep real API keys, sessions, sync repositories, caches, and backups out of Git.

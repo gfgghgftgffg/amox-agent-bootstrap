@@ -32,19 +32,21 @@ test('global templates include the shared development and writing rules exactly 
   }
 });
 
-test('Pi setup uses shared Router rules and scoped codemode without re-adding global routing policy', () => {
+test('Pi setup uses the npm Router and preserves the Codex installer', () => {
   assert.doesNotMatch(read('pi/AGENTS.md'), /pi-task-router|tr_\*|Task Router for Pi/);
   const guide = read('setup_for_pi.md');
   for (const value of [
-    '<router-checkout>/AGENTS.md', 'preserve independently edited shared rules',
-    'not a continuing mirror of global instructions', 'moving the checkout requires reinstalling Router',
-    'skills: true', 'allowed_subagents: none', 'prompt_mode: replace', 'inherit_context: false',
-    'ext:builtin:codemode/codemode', 'ext:pi-web-access-lean/web_access',
-    'Keep mutation limits, denied delegation tools and permission hooks unchanged',
-    'Pi Router installation does not modify global `AGENTS.md`',
-    'Do not add a Router block',
+    'npm:@gfgghgftgffg/pi-task-router-lean', '<agent-dir>/routing.toml',
+    'packageAgents', 'task-router-native-*', 'only its generated',
+    'op: "choices"', '/skill:task-routing', 'Do not add a Router block',
   ]) assert.ok(guide.includes(value), value);
-  assert.doesNotMatch(guide, /exactly one Router block|and one managed AGENTS block/);
+  assert.doesNotMatch(guide, /cli\.mjs|--host pi|<router-checkout>/);
+  const routing = read('pi/routing.toml');
+  assert.doesNotMatch(routing, /^(?:version|profile)\s*=|^\[orchestrator\]/m);
+  for (const name of ['coding', 'search', 'verify', 'reasoning', 'general']) {
+    assert.ok(routing.includes(`[roles.${name}]\ntemplate = "${name}"`), name);
+  }
+  assert.match(routing, /\[templates\.search\]\ntools = \["read", "grep", "find", "ls", "ext:pi-web-access-lean\/web_access", "ext:builtin:codemode\/codemode"\]/);
   assert.match(read('setup.md'), /All Router parents and roles read the live `<router-checkout>\/AGENTS.md`/);
   assert.match(read('setup.md'), /If the shared file is already customized or used by Pi, preserve it/);
 });
