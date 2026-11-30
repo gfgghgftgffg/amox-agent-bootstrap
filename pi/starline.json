@@ -18,10 +18,10 @@
       "subagents",
       "cwd",
       "sessionName",
+      "tree",
       "runtime",
       "git",
       "context",
-      "cost",
       "extensionStatus"
     ],
     "separator": "powerline",
@@ -31,7 +31,8 @@
   },
   "extensionStatuses": {
     "placements": { "pi-sync": "right" },
-    "commands": { "pi-sync": "/sync-settings" }
+    "commands": { "pi-sync": "/sync-settings" },
+    "colors": { "high-level": "bg:$lavender fg:$base" }
   },
   "editorPaddingY": 0,
   "pathDisplay": {

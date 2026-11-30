@@ -29,7 +29,8 @@
     "messageBorderColors": {
       "user": "syntaxKeyword"
     },
-    "userMessageAlign": "right"
+    "userMessageAlign": "right",
+    "replyMetrics": true
   },
   "hideThinkingBlock": false
 }
