@@ -22,8 +22,6 @@
       "git",
       "context",
       "cost",
-      "sessionDuration",
-      "time",
       "extensionStatus"
     ],
     "separator": "powerline",

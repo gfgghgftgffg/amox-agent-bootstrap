@@ -127,7 +127,7 @@ test('starline uses the current compact layout and automatic thinking colors', (
   const c = JSON.parse(read('pi/starline.json'));
   assert.deepEqual(c.pill.segments, [
     'model', 'thinking', 'subagents', 'cwd', 'sessionName', 'runtime',
-    'git', 'context', 'cost', 'sessionDuration', 'time', 'extensionStatus',
+    'git', 'context', 'cost', 'extensionStatus',
   ]);
   assert.equal(c.pill.segments.includes('queue'), false);
   assert.equal(Object.hasOwn(c, 'editorMetadataFormat'), false);
