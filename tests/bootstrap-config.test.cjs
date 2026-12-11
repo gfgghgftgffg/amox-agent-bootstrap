@@ -128,8 +128,8 @@ test('all Markdown links resolve to existing local documents', () => {
 test('starline uses the current compact layout and automatic thinking colors', () => {
   const c = JSON.parse(read('pi/starline.json'));
   assert.deepEqual(c.pill.segments, [
-    'model', 'thinking', 'subagents', 'cwd', 'sessionName', 'runtime',
-    'git', 'context', 'cost', 'extensionStatus',
+    'model', 'thinking', 'subagents', 'cwd', 'sessionName', 'tree',
+    'runtime', 'git', 'context', 'extensionStatus',
   ]);
   assert.equal(c.pill.segments.includes('queue'), false);
   assert.equal(Object.hasOwn(c, 'editorMetadataFormat'), false);
@@ -139,6 +139,7 @@ test('starline uses the current compact layout and automatic thinking colors', (
   assert.deepEqual(c.extensionStatuses, {
     placements: { 'pi-sync': 'right' },
     commands: { 'pi-sync': '/sync-settings' },
+    colors: { 'high-level': 'bg:$lavender fg:$base' },
   });
   assert.equal(c.editorPaddingY, 0);
   assert.deepEqual(c.pathDisplay, { mode: 'full', depth: 0 });
