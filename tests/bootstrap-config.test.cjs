@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const root = path.resolve(__dirname, '..');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
 const skillUrl = 'https://github.com/github/awesome-copilot/tree/main/skills/create-readme';
 
 test('codemode is additive and does not hide direct tools', () => {
@@ -82,14 +82,16 @@ test('autoresearch wrappers stay explicit-only and resolve upstream resources', 
   assert.match(guide, /Do not start a loop, run benchmarks or create\/revert commits/);
 });
 
-test('instruction templates end Requirement Alignment with the document rule', () => {
+test('instruction templates keep the document rule in the corresponding section', () => {
+  const codex = read('templates/AGENTS.md');
   const rule = 'Omit historical background, troubleshooting steps, and redundant explanations unless the user requests them.';
-  for (const file of ['templates/AGENTS.md', 'pi/AGENTS.md']) {
-    const text = read(file);
-    const section = text.split('# Requirement Alignment\n')[1].split('\n# ')[0].trim();
-    assert.equal(section.split('\n').at(-1), '- ' + rule, file);
-    assert.equal(text.split(rule).length - 1, 1, file);
-  }
+  const alignment = codex.split('# Requirement Alignment\n')[1].split('\n# ')[0].trim();
+  assert.equal(alignment.split('\n').at(-1), '- ' + rule);
+  assert.equal(codex.split(rule).length - 1, 1);
+  const pi = read('pi/AGENTS.md');
+  const piRule = 'Omit unrequested background, routine troubleshooting, step-by-step narration, and redundant explanations.';
+  assert.ok(pi.split('# Answers\n')[1].split('\n# ')[0].includes(piRule));
+  assert.equal(pi.split(piRule).length - 1, 1);
 });
 
 test('deployment guides retain the requested configuration', () => {

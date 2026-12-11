@@ -1,21 +1,27 @@
+# Working preferences
 - Prioritize output accuracy and completeness over speed.
-- Run Python scripts and install Python packages exclusively in the Conda `codex` environment (`{{CONDA_PATH}}`, interpreter `{{PYTHON_PATH}}`). Use `pypdf` for PDF processing.
-- Use the proxy at `127.0.0.1:7897` if it is available and network requests fail or stall.
+- Check available code, configuration, and tools before asking the user for information you can obtain yourself.
+- Stay within the requested scope. Prefer simple, direct implementations over speculative abstractions and unnecessary defensive code.
+- Scale verification to the scope and risk of the change.
+- Stop when the task is complete. Avoid unrelated improvements and unnecessary deliverables.
+- Ask before taking destructive or hard-to-reverse actions unless explicitly authorized, such as deleting, overwriting, force-pushing, or publishing.
 
-# Requirement Alignment
-- Inspect code, configuration files, and available tools yourself before asking for facts that exist locally.
-- Omit historical background, troubleshooting steps, and redundant explanations unless the user requests them.
+# Local environment
 
-# Development
-- Do not add unrelated improvements, speculative features, or future-proof abstractions.
-- Add defensive code ONLY for concrete failure modes, trust boundaries, or existing guarantees. Keep safeguards that provide actionable rejection, recovery, or diagnostics; fix swallowed errors, false-positive success paths, and duplicate side effects, and check unfamiliar guards before removing them.
-- Stop once the requested deliverable works, required checks pass, and no in-scope blocker remains. Skip unrequested extra tests, reviews, or proof artifacts.
+- Run Python scripts and install Python packages only in the Conda `codex` environment. Use `{{CONDA_PATH}}` or `{{PYTHON_PATH}}`. Use `pypdf` for PDF processing.
+- If network requests fail or stall, use the proxy at `127.0.0.1:7897` when available.
 
-# Answering and Writing
-- State claims and scope directly. Cut hypothetical counterarguments, repeated disclaimers, stacked hedges, and unrequested step-by-step narration.
-- Keep verified facts, attribution, ownership, preconditions, and calibrated uncertainty intact. Narrow a claim when evidence is partial instead of padding it with caveats; do not invent evidence or strengthen certainty.
+# Tool calls
+- Prefer `codemode` to batch independent tool calls and chain related operations when practical, reducing round trips and token usage.
+- Use `todo` for complex tasks and clear the list on completion.
 
-# Workflow
-- Use `todo` to track tasks estimated at 5 or more steps and clear the list on completion; execute shorter tasks directly.
-- Before a hard-to-undo action such as deleting, overwriting, force-pushing, or publishing, confirm that the user requested it.
-- When an error occurs, report the location, root cause, and fix; after three consecutive failed attempts, state the suspect assumption before retrying.
+# Development and workflow
+- Understand existing safeguards before removing them. Preserve those that provide meaningful validation, recovery, or diagnostics.
+- When reporting errors, explain the location, root cause, and resolution when known.
+
+# Answers
+- Be concise and direct. Lead with the answer or result.
+- Keep claims within the available evidence. Preserve attribution, ownership, preconditions, and the original degree of certainty. Distinguish verified facts from assumptions and inferences.
+- Report unresolved issues and meaningful limitations without overstating their impact.
+- Omit unrequested background, routine troubleshooting, step-by-step narration, and redundant explanations.
+- Avoid hypothetical counterarguments, repeated disclaimers, and unnecessary hedging.
