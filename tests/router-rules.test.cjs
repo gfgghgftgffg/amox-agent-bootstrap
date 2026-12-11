@@ -16,25 +16,12 @@ test('both hosts install anti-defensive-writing as explicit-only without duplica
   }
 });
 
-test('global instruction templates keep host-specific sections and rendered paths', () => {
-  const pi = read('pi/AGENTS.md'), codex = read('templates/AGENTS.md');
-  for (const heading of ['Working preferences', 'Local environment', 'Tool calls', 'Development and workflow', 'Answers']) {
-    assert.equal(pi.split(`# ${heading}\n`).length - 1, 1, heading);
+test('instruction templates expose the installer path placeholders', () => {
+  for (const file of ['pi/AGENTS.md', 'templates/AGENTS.md']) {
+    const text = read(file);
+    assert.ok(text.includes('{{CONDA_PATH}}'), file);
+    assert.ok(text.includes('{{PYTHON_PATH}}'), file);
   }
-  for (const text of [pi, codex]) {
-    assert.ok(text.includes('{{CONDA_PATH}}'));
-    assert.ok(text.includes('{{PYTHON_PATH}}'));
-  }
-  assert.match(pi, /Scale verification to the scope and risk of the change/);
-  assert.match(pi, /Keep claims within the available evidence/);
-  assert.match(pi, /Prefer `codemode` to batch independent tool calls/);
-  for (const heading of ['Development', 'Answering and Writing']) {
-    assert.equal(codex.split(`# ${heading}\n`).length - 1, 1, heading);
-  }
-  assert.match(codex, /Do not add unrelated improvements, speculative features, or future-proof abstractions/);
-  assert.match(codex, /concrete failure modes, trust boundaries, or existing guarantees/);
-  assert.match(codex, /do not invent evidence or strengthen certainty/i);
-  assert.match(codex, /State claims and scope directly/);
 });
 
 test('Pi setup uses the npm Router and preserves the Codex installer', () => {

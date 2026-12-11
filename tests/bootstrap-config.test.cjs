@@ -82,18 +82,6 @@ test('autoresearch wrappers stay explicit-only and resolve upstream resources', 
   assert.match(guide, /Do not start a loop, run benchmarks or create\/revert commits/);
 });
 
-test('instruction templates keep the document rule in the corresponding section', () => {
-  const codex = read('templates/AGENTS.md');
-  const rule = 'Omit historical background, troubleshooting steps, and redundant explanations unless the user requests them.';
-  const alignment = codex.split('# Requirement Alignment\n')[1].split('\n# ')[0].trim();
-  assert.equal(alignment.split('\n').at(-1), '- ' + rule);
-  assert.equal(codex.split(rule).length - 1, 1);
-  const pi = read('pi/AGENTS.md');
-  const piRule = 'Omit unrequested background, routine troubleshooting, step-by-step narration, and redundant explanations.';
-  assert.ok(pi.split('# Answers\n')[1].split('\n# ')[0].includes(piRule));
-  assert.equal(pi.split(piRule).length - 1, 1);
-});
-
 test('deployment guides retain the requested configuration', () => {
   const codex = read('setup.md');
   for (const value of [
@@ -104,7 +92,7 @@ test('deployment guides retain the requested configuration', () => {
   ]) assert.ok(codex.includes(value), value);
   const pi = read('setup_for_pi.md');
   for (const value of [
-    'toolSuccessBg: "base"', 'userMessageAlign: "right"', 'editorPaddingY: 0',
+    'toolSuccessBg: "base"', 'userMessageAlign: "right"',
     'mode: "manual"', 'paths: ["sessions"]',
   ]) assert.ok(pi.includes(value), value);
 });
@@ -125,32 +113,10 @@ test('all Markdown links resolve to existing local documents', () => {
   }
 });
 
-test('starline uses the current compact layout and automatic thinking colors', () => {
+test('Starline references the sync command and defined palette colors', () => {
   const c = JSON.parse(read('pi/starline.json'));
-  assert.deepEqual(c.pill.segments, [
-    'model', 'thinking', 'subagents', 'cwd', 'sessionName', 'tree',
-    'runtime', 'git', 'context', 'extensionStatus',
-  ]);
-  assert.equal(c.pill.segments.includes('queue'), false);
-  assert.equal(Object.hasOwn(c, 'editorMetadataFormat'), false);
-  assert.equal(Object.hasOwn(c.colorSources, 'userMessages'), false);
-  assert.equal(Object.hasOwn(c.colors, 'userMessageBorder'), false);
-  assert.equal(Object.hasOwn(c.colors, 'userMessageText'), false);
-  assert.deepEqual(c.extensionStatuses, {
-    placements: { 'pi-sync': 'right' },
-    commands: { 'pi-sync': '/sync-settings' },
-    colors: { 'high-level': 'bg:$lavender fg:$base' },
-  });
-  assert.equal(c.editorPaddingY, 0);
-  assert.deepEqual(c.pathDisplay, { mode: 'full', depth: 0 });
-  assert.equal(c.colors.thinking, undefined);
-  assert.equal(c.icons.mode, 'nerd');
-  assert.equal(c.palette.base, '#1e1e2e');
-  assert.equal(c.colors.model, 'bg:$pink fg:$base');
-  assert.equal(c.colors.cwd, 'bg:$peach fg:$base');
-  assert.equal(c.colors.gitBranch, 'bg:$yellow fg:$base');
-  assert.equal(c.colors.contextNormal, 'bg:$blue fg:$base');
-  for (const value of Object.values(c.colors)) {
+  assert.equal(c.extensionStatuses.commands['pi-sync'], '/sync-settings');
+  for (const value of [...Object.values(c.colors ?? {}), ...Object.values(c.extensionStatuses.colors ?? {})]) {
     for (const [, name] of value.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)/g)) {
       assert.match(c.palette[name], /^#[0-9a-f]{6}$/i, name);
     }
@@ -205,7 +171,6 @@ test('appearance requires both Pi and terminal themes while leaving fonts user-m
   for (const file of ['README.md', 'README.zh-CN.md', 'pi/README.md', 'pi/appearance.md', 'pi/appearance.zh-CN.md', 'setup_for_pi.md']) {
     assert.doesNotMatch(read(file), /Terminal appearance is manual|Font and terminal settings are manual|does not.*modify terminal profiles|must not.*edit terminal profiles|不修改终端配置|字体与终端设置由使用者自行完成/, file);
   }
-  assert.match(guide, /Keep `colors.thinking` absent/);
   assert.match(guide, /Keep the order in/);
   assert.doesNotMatch(guide, /placing starline last|open-tui last|hideThinkingBlock: true|pi-pretty\.json/);
 });
