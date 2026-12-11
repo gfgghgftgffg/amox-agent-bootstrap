@@ -52,16 +52,21 @@ Install complete Skill directories (including `scripts/`, `references/`, `assets
 | `autoresearch-finalize` | Rendered explicit-only wrapper ([Autoresearch Skills](#autoresearch-skills)) |
 | `autoresearch-hooks` | Rendered explicit-only wrapper ([Autoresearch Skills](#autoresearch-skills)) |
 | `amox-grill-me` | Copy complete [skills/amox-grill-me/](skills/amox-grill-me/) from this repository, including `LICENSE` |
-| `ian-xiaohei-illustrations` | [helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations), inner `ian-xiaohei-illustrations/` with references, assets, and attribution |
-| `de-ai` | Copy complete [skills/de-ai/](skills/de-ai/) (`scripts/`, `references/`, `projects/`, `README.md`, `README.zh-CN.md`, `SKILL.md`, `LICENSE`) and deploy [pi/prompts/de-ai.md](pi/prompts/de-ai.md) to `<agent-dir>/prompts/de-ai.md` (`.docx`, `.md`, `.txt`) |
+| `gemini-frontend-design` | Install `skills/gemini-frontend-design/` with the repository-root `LICENSE`. [Google Gemini Demolab](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) |
 
 Apply these invocation and dependency rules:
 
-- Set `disable-model-invocation: true` in `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, `ian-xiaohei-illustrations`, and `de-ai`, including reused copies.
+- Set `disable-model-invocation: true` in `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, and `gemini-frontend-design`, including reused copies.
 - Leave `disable-model-invocation` absent or `false` in `create-readme`, `design-taste-frontend` and `humanizer`.
 - Install `amox-grill-me` instead of upstream `grilling` or legacy `grill-me`. On existing setups, back up and remove those replaced Skill copies from active discovery paths while keeping unrelated Skills intact. Do not install or update the upstream Skill alongside `amox-grill-me`.
 - `meeting-summary-html` requires `DASHSCOPE_API_KEY` only for audio/video transcription; text preparation needs no key.
-- Run `pip install -r skills/de-ai/scripts/requirements.txt` in the `codex` environment for `de-ai` (invoked via `/de-ai <file>` or `/skill:de-ai`). English documents also need `torch`, `transformers`, and local `gpt2` weights (~3 GB; prefetch with `HF_ENDPOINT=https://hf-mirror.com` when Hugging Face Hub is blocked). PDF export uses LibreOffice or Windows Word COM. Never run `de-ai` on confidential text because blocks go to third-party translation endpoints; default term replacements remain empty unless `--terms` is passed.
+
+### Optional add-ons
+
+Ask the user separately whether to install `de-ai` and whether to install `amox-pi-freehand`. Install each add-on only after the user opts in to it. Continue the standard setup if either answer is no or missing.
+
+- `de-ai` rewrites documents using third-party translation services. If selected, copy the complete [Skill directory](skills/de-ai/) to `<agent-dir>/skills/de-ai/`, keep `disable-model-invocation: true`, and copy [its Pi prompt](pi/prompts/de-ai.md) to `<agent-dir>/prompts/de-ai.md`. Install the dependencies with the verified `codex` interpreter as described in the [de-ai installation guide](skills/de-ai/README.md#install).
+- `amox-pi-freehand` lets the model shorten or remove earlier messages from its working context and restore original entries. It is enabled by default once installed. If selected, verify Pi is at least 1.8.0 and Node.js is at least 22.19.0, then run `pi install npm:@gfgghgftgffg/amox-pi-freehand`. After reloading Pi, check `/freehand status`.
 
 ### Autoresearch Skills
 

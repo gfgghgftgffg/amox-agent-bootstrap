@@ -36,13 +36,15 @@ that still needs my input.
 
 [setup_for_pi.md](setup_for_pi.md) installs Pi extensions, Skills, Task Router, Python dependencies, and the [pi/ templates](pi/README.md). The guide requires Pi `>=1.7.0 <2.0.0`, Node.js `>=22.19`, and Bash. The agent verifies upstream requirements before installation.
 
+Codex setup asks whether to install `de-ai`. Pi setup asks separately about `de-ai` and `amox-pi-freehand`. Each requires an explicit opt-in.
+
 ## Pi defaults
 
 | Area | Default setup |
 | --- | --- |
 | Tools | Enables `defaultTools: ["+codemode"]` alongside standard built-in tools |
 | Automatic Skills | `create-readme`, `design-taste-frontend`, `humanizer` |
-| Explicit-only Skills | `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, `ian-xiaohei-illustrations`, `de-ai`, and three `autoresearch-*` wrappers |
+| Explicit-only Skills | `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, `gemini-frontend-design`, and three `autoresearch-*` wrappers |
 | Interface | `pi-tidy` frames messages, right-aligns user prompts (`userMessageAlign: "right"`) with a `syntaxKeyword` border, uses the package default for final replies, and renders tool diffs; `pi-starline` provides the editor and clickable pill footer |
 | Appearance | Applies Catppuccin Mocha to both Pi and the active terminal profile; user-installed Maple Mono NF CN font and 95% terminal opacity ([appearance guide](pi/appearance.md)) |
 | Web search | Routes `exa` first, falling back to `sub2api-gpt-only` (`gpt-6.2-sol`) on configured recoverable errors |
@@ -66,7 +68,7 @@ See [setup_for_pi.md](setup_for_pi.md) for package order and Skill installation,
 | [templates/AGENTS.md](templates/AGENTS.md) | Global instruction template for Codex |
 | [pi/](pi/README.md) | Pi configuration templates, Catppuccin Mocha theme, search key helper, and appearance/sync guides |
 | [skills/amox-grill-me/](skills/amox-grill-me/SKILL.md) | Bundled explicit-only plan-interview Skill |
-| [skills/de-ai/](skills/de-ai/README.md) | Multi-hop translation and regex rewriting pipeline (`.docx`, `.md`, `.txt`) |
+| [skills/de-ai/](skills/de-ai/README.md) | Optional Skill. Multi-hop translation and regex rewriting pipeline (`.docx`, `.md`, `.txt`) |
 | `tests/` | Offline Node.js contract and configuration tests |
 
 ## Maintenance

@@ -22,15 +22,19 @@ Install each Skill with its complete scripts, references, and assets into the ac
 | `anti-defensive-writing` | https://github.com/Kiterlin/anti-defensive-writing | Install only the root `SKILL.md` and license |
 | `design-taste-frontend` | https://github.com/Leonxlnx/taste-skill | Install only `skills/taste-skill/` under the folder name `design-taste-frontend` |
 | `amox-grill-me` | [skills/amox-grill-me/](skills/amox-grill-me/) in this repository | Copy the complete directory, including `LICENSE`, as `amox-grill-me` |
-| `de-ai` | [skills/de-ai/](skills/de-ai/) in this repository | Copy the complete directory (`scripts/`, `references/`, `projects/`, `README.md`, `README.zh-CN.md`, `SKILL.md`, `LICENSE`); run scripts with the `codex` interpreter (`.docx`, `.md`, `.txt`) |
 
 Apply these invocation and dependency rules:
 
-- Set `disable-model-invocation: true` in `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, and `de-ai`, including reused copies.
+- Set `disable-model-invocation: true` in `anti-defensive-writing`, `amox-grill-me` and `meeting-summary-html`, including reused copies.
 - Leave `disable-model-invocation` absent or `false` in `create-readme`, `design-taste-frontend` and `humanizer`.
 - Install `amox-grill-me` in place of upstream `grilling` or legacy `grill-me`. On existing setups, back up and remove those replaced Skill copies from active discovery paths while keeping unrelated Skills intact. Do not install or update the upstream copy alongside `amox-grill-me`.
 - `meeting-summary-html` text preparation runs without an ASR key; audio or video transcription requires `DASHSCOPE_API_KEY`.
-- For `de-ai`, install `skills/de-ai/scripts/requirements.txt` in the `codex` environment (`pypdf` is included). English targets also require `torch`, `transformers`, and cached `gpt2` weights; PDF export uses LibreOffice (or installed Microsoft Word on Windows). Invoke `de-ai` explicitly with a file path. Its translation chains send document text to third-party endpoints, and its default term replacement table is empty.
+
+### Optional `de-ai` Skill
+
+Ask the user whether to install `de-ai`. Skip it if they decline or leave the choice unanswered.
+
+If they opt in, copy the complete [Skill directory](skills/de-ai/) into the global Skills directory, keep `disable-model-invocation: true`, and install its dependencies with the verified `codex` interpreter. See the [de-ai installation guide](skills/de-ai/README.md#install) for the requirements and English scoring dependencies.
 
 ### Task Router setup
 

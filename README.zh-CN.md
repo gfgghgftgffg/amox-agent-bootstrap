@@ -35,13 +35,15 @@
 
 [setup_for_pi.md](setup_for_pi.md) 负责安装 Pi 扩展、Skills、Task Router、Python 依赖及 [pi/ 配置模板](pi/README.md)。需要 Pi `>=1.7.0 <2.0.0`、Node.js `>=22.19` 和 Bash。Agent 会在安装前核对上游版本要求。
 
+Codex 安装时会询问是否安装 `de-ai`。Pi 安装时会分别询问是否安装 `de-ai` 和 `amox-pi-freehand`。每项都需用户明确同意。
+
 ## Pi 默认配置
 
 | 模块 | 默认设置 |
 | --- | --- |
 | 工具 | 通过 `defaultTools: ["+codemode"]` 在常规工具基础上启用内置 codemode |
 | 自动可用 Skills | `create-readme`、`design-taste-frontend`、`humanizer` |
-| 仅显式调用 Skills | `anti-defensive-writing`、`amox-grill-me`、`meeting-summary-html`、`ian-xiaohei-illustrations`、`de-ai` 及三个 `autoresearch-*` 包装文件 |
+| 仅显式调用 Skills | `anti-defensive-writing`、`amox-grill-me`、`meeting-summary-html`、`gemini-frontend-design` 及三个 `autoresearch-*` 包装文件 |
 | 界面 | `pi-tidy` 启用消息边框、用户消息右对齐（`userMessageAlign: "right"`）与 `syntaxKeyword` 边框色，最终回复沿用包默认样式，并提供工具折叠与 diff；`pi-starline` 提供编辑器与可点击胶囊底栏 |
 | 外观 | 将 Pi 和当前终端都设为 Catppuccin Mocha；使用者自行安装 Maple Mono NF CN 字体并设置 95% 终端不透明度（[外观指南](pi/appearance.zh-CN.md)） |
 | 网页搜索 | 优先走 `exa`，遇到指定可恢复错误时回退到 `sub2api-gpt-only`（`gpt-6.2-sol`） |
@@ -65,7 +67,7 @@
 | [templates/AGENTS.md](templates/AGENTS.md) | Codex 全局指令模板 |
 | [pi/](pi/README.md) | Pi 配置模板、Catppuccin Mocha 主题、搜索密钥读取脚本及外观／同步指南 |
 | [skills/amox-grill-me/](skills/amox-grill-me/SKILL.md) | 内置的仅显式调用方案追问 Skill |
-| [skills/de-ai/](skills/de-ai/README.zh-CN.md) | 跨语系翻译链与确定性正则改写工具（支持 `.docx`、`.md`、`.txt`） |
+| [skills/de-ai/](skills/de-ai/README.zh-CN.md) | 可选 Skill。跨语系翻译链与确定性正则改写工具（支持 `.docx`、`.md`、`.txt`） |
 | `tests/` | 基于 Node.js 的离线契约与配置测试 |
 
 ## 维护与检查
