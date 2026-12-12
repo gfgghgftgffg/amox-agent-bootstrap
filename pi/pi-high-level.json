@@ -1,11 +1,13 @@
 {
-  "model": "sub2api-mixed/deepseek-flash",
-  "thinking": "high",
+  "model": "sub2api-gpt-only/gpt-6.3-astra",
+  "thinking": "low",
   "mode": "manual",
   "timeoutMs": 30000,
   "auto": {
     "minChars": 1200,
     "minLines": 28
   },
-  "fallbackMenu": true
+  "prompt": "Summarize the assistant's final answer at a high level.\nWrite 3 to 5 concise lines or bullets in the answer's language.\nFocus on the conclusion, key decision/trade-off, and concrete change or next step.\nDo not repeat intermediate steps, code blocks, or long file lists.\nDo not add a title or preamble.",
+  "fallbackMenu": true,
+  "waitingAnimation": true
 }

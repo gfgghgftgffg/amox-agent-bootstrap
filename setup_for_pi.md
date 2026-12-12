@@ -96,7 +96,7 @@ Merge [settings.json](pi/settings.json), [pi-btw.json](pi/pi-btw.json), [pi-high
 
 - Keep `defaultProvider: "sub2api-gpt-only"`, `defaultModel: "gpt-6.3-astra"`, `defaultThinkingLevel: "low"`, and `enabledModels`; report unavailable models rather than substituting others.
 - Keep `pi-btw.json` without a `model` key so `/btw` tracks the active session model.
-- Configure `pi-high-level.json` with `sub2api-mixed/deepseek-flash`, `thinking: "high"`, `mode: "manual"`, and `timeoutMs: 30000`; report if that model is unavailable.
+- Merge all fields from `pi-high-level.json`, including the summary prompt and waiting animation. Use `sub2api-gpt-only/gpt-6.3-astra` with `thinking: "low"`, `mode: "manual"`, and `timeoutMs: 30000`. Report if that model is unavailable.
 - Enable `defaultTools: ["+codemode"]` (retaining standard tools and default `codemode.mode: "on"`), `hideThinkingBlock: false`, and `theme: "catppuccin-mocha"`.
 - Set `subagents.json` to `fallbackSubagent: "none"`, `strictAgentFiles: true`, and `workflowsEnabled: true`; report any project-level overrides.
 
