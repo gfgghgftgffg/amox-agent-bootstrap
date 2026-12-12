@@ -94,7 +94,7 @@ Deploy the files listed in the [Pi template map](pi/README.md#template-map), mer
 
 Merge [settings.json](pi/settings.json), [pi-btw.json](pi/pi-btw.json), [pi-high-level.json](pi/pi-high-level.json), and [subagents.json](pi/subagents.json):
 
-- Keep `defaultProvider: "sub2api-gpt-only"`, `defaultModel: "gpt-6.2-sol"`, `defaultThinkingLevel: "medium"`, and `enabledModels`; report unavailable models rather than substituting others.
+- Keep `defaultProvider: "sub2api-gpt-only"`, `defaultModel: "gpt-6.3-astra"`, `defaultThinkingLevel: "low"`, and `enabledModels`; report unavailable models rather than substituting others.
 - Keep `pi-btw.json` without a `model` key so `/btw` tracks the active session model.
 - Configure `pi-high-level.json` with `sub2api-mixed/deepseek-flash`, `thinking: "high"`, `mode: "manual"`, and `timeoutMs: 30000`; report if that model is unavailable.
 - Enable `defaultTools: ["+codemode"]` (retaining standard tools and default `codemode.mode: "on"`), `hideThinkingBlock: false`, and `theme: "catppuccin-mocha"`.
@@ -133,7 +133,11 @@ Use the [npm extension](https://www.npmjs.com/package/@gfgghgftgffg/pi-task-rout
 
 Deploy [pi/AGENTS.md](pi/AGENTS.md) to `<agent-dir>/AGENTS.md` with verified `{{CONDA_PATH}}` and `{{PYTHON_PATH}}` values, preserving unrelated user rules and `AGENTS.override.md`. Do not add a Router block; if an older `pi-task-router:start` / `pi-task-router:end` block is present, remove only that block and keep surrounding text. Use proxy `127.0.0.1:7897` only when present and needed.
 
+After installing or updating `@gfgghgftgffg/pi-task-router-lean`, locate its active package root. Back up its `AGENTS.md` before replacing it with the same rendered [pi/AGENTS.md](pi/AGENTS.md) template. Keep any host-only additions in `<agent-dir>/AGENTS.md`. The shared rules do not change role permissions or delegation limits.
+
 ## 7. Verification
+
+- Verify that the active Router package’s `AGENTS.md` matches the rendered template and both paths resolve on this machine.
 
 - Check Pi, Node.js, Git, Bash, the `codex` Python 3.12 interpreter, and `pypdf`.
 - Confirm package order in `<agent-dir>/settings.json` and ensure one lean tool registration per tool name.

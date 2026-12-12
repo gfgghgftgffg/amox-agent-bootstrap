@@ -32,12 +32,12 @@ Escalate material conflicts, missing requirements, or decisions affecting archit
 
 Run targeted checks against the original requirements. Do not weaken assertions, remove coverage, or change expected behavior merely to pass tests. Report changed files, behavioral changes, checks and outcomes, and remaining gaps.
 '''
-model = "deepseek-flash"
-provider = "sub2api-mixed"
-effort = "max"
+model = "gpt-6.3-astra"
+provider = "sub2api-gpt-only"
+effort = "low"
 when = "Routine feature implementation, bug fixes, and refactors with clear requirements."
 options = [
-  { id = "mechanical", model = "deepseek-flash", provider = "sub2api-mixed", effort = "high", when = "Small, low-risk code edits or mechanical changes with explicit steps." },
+  { id = "mechanical", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "low", when = "Small, low-risk code edits or mechanical changes with explicit steps." },
   { id = "complex", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "high", when = "Complex logic, subtle invariants, or coordinated changes across modules." }
 ]
 
@@ -51,9 +51,9 @@ Return findings with exact file paths, line numbers, symbols, or URLs so the par
 
 Identify conflicting evidence and inaccessible or truncated sources. Distinguish a search that found nothing from evidence of absence. Leave implementation and design decisions to the parent.
 '''
-model = "deepseek-flash"
-provider = "sub2api-mixed"
-effort = "high"
+model = "gpt-6.3-astra"
+provider = "sub2api-gpt-only"
+effort = "low"
 when = "Repository exploration, file or symbol lookup, call chains, data flow, and focused documentation checks."
 options = [
   { id = "research", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "medium", when = "Open-ended research, comparing multiple sources, or assessing conflicting or incomplete evidence." }
@@ -69,9 +69,9 @@ Use targeted tests, reproduction, static checks, or inspection in proportion to 
 
 Return PASS, FAIL, or INCOMPLETE with findings, evidence, checks performed, and unverified acceptance criteria. Flag security, data integrity, concurrency, or unresolved design risks for the parent's judgment. Do not invent extra requirements, run unrelated audits, or delegate further.
 '''
-model = "deepseek-flash"
-provider = "sub2api-mixed"
-effort = "high"
+model = "gpt-6.3-astra"
+provider = "sub2api-gpt-only"
+effort = "low"
 when = "Routine code and behavior changes with clear criteria, including mechanical edits, targeted bug fixes, and regression checks."
 options = [
   { id = "risky", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "high", when = "Security, permissions, concurrency, data integrity, subtle regressions, or complex cross-component interactions." }
@@ -101,9 +101,9 @@ Complete bounded tasks that need no specialist, including basic software chores,
 
 For writing and synthesis, consult the relevant supplied originals and preserve attribution, qualifications, and uncertainty. Return the result or artifact location, any changes and checks, and material limitations.
 '''
-model = "deepseek-flash"
-provider = "sub2api-mixed"
-effort = "high"
+model = "gpt-6.3-astra"
+provider = "sub2api-gpt-only"
+effort = "low"
 when = "Straightforward software or non-software tasks, organizing information, and structured processing."
 options = [
   { id = "complex", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "high", when = "High-quality writing, nuanced editing, or complex synthesis of supplied information." }
