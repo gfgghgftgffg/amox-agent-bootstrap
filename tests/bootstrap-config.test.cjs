@@ -19,7 +19,6 @@ test('codemode is additive and does not hide direct tools', () => {
     'npm:@gfgghgftgffg/pi-subagents-lean',
     'npm:@gfgghgftgffg/pi-goal-x-lean',
     'npm:@gfgghgftgffg/pi-task-router-lean',
-    'npm:@monotykamary/pi-retry',
     'npm:pi-tidy',
     'npm:pi-starline',
     { source: 'npm:pi-autoresearch', skills: [] },

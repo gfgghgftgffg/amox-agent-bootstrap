@@ -22,7 +22,6 @@ Install each package with `pi install npm:<name>` (no `--local`, no version pins
 | `npm:@gfgghgftgffg/pi-subagents-lean` | `subagent` delegation and native workflows |
 | `npm:@gfgghgftgffg/pi-goal-x-lean` | Persistent `/goal` execution coordinated with subagents and workflows |
 | `npm:@gfgghgftgffg/pi-task-router-lean` | `task_router` tool, native role templates, and the on-demand `/skill:task-routing` guide |
-| `npm:@monotykamary/pi-retry` | Automatic retry and continuation |
 | `npm:pi-tidy` | Framed messages, right-aligned user prompts, tool folding, and diff rendering |
 | `npm:pi-starline` | Editor frame and clickable Nerd Font pill footer |
 | `npm:pi-autoresearch` | Autonomous experiment loop (`skills: []` disables bundled Skill auto-discovery) |
@@ -118,7 +117,7 @@ Font installation and opacity remain user-managed: `Maple Mono NF CN` at `95%` o
 - **Sub2API**: Merge [sub2api.json](pi/sub2api.json) by provider key (`sub2api-gpt-only` for GPT endpoints, `sub2api-mixed` for mixed pools), preserving existing tokens. Keep `YOUR_API_KEY` where unconfigured and tell the user which local entry needs a token; on legacy single-provider setups, keep `sub2api` and copy its token into a new entry only when confirmed to serve that pool.
 - **Web search**: Deploy [web-search.json](pi/web-search.json) per the [search routing guide](pi/README.md#search-routing) (`exa` first, then `sub2api-gpt-only` via `openaiUseProviderBaseUrl: true`). Preserve unrelated fetch settings and ask before removing conflicting `provider`/`searchProvider` keys or native `serverTools.responses` `web_search` entries.
 - **Pi Sync**: Deploy [amox-pi-sync.json](pi/amox-pi-sync.json) with `mode: "manual"` and `paths: ["sessions"]` following [pi/pi-sync-setup.md](pi/pi-sync-setup.md) ([简体中文](pi/pi-sync-setup.zh-CN.md)). Leave missing SSH remotes pending, and do not run sync transfers, `/sync-setup`, or backup cleanup during bootstrap.
-- **Retry**: Keep `pi-retry` defaults and check `/retry status`.
+- **Retry**: Use Pi’s built-in retry defaults. Preserve existing user retry settings.
 
 ## 5. Task Router
 
