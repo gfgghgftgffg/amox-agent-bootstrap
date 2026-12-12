@@ -2,6 +2,23 @@
 max_concurrent = 30
 max_coding_repairs = 5
 
+# Parent routing guidance. Omit for the bundled default, or use prompt = "" to disable it.
+# Save and run /reload after editing.
+prompt = '''
+Use task_router when parallel execution, context isolation,
+independent judgment, or different model capabilities would help.
+
+Delegate self-contained tasks with clear outcomes and constraints.
+Choose roles and candidates based on task requirements,
+complexity, and risk.
+
+Use reasoning for difficult problems and consequential decisions.
+Use verify when independent validation adds value.
+
+Query choices by role and consider the candidate hints.
+See help for workflows.
+'''
+
 # Each role's model/effort pair is a default candidate; optional when is a selection hint.
 # options is an array of inline tables, one candidate per line; id may be omitted and is generated deterministically from model/effort/provider.
 # An explicit id must be a lowercase safe identifier starting with a letter and cannot be "default".
@@ -88,9 +105,9 @@ Give a clear conclusion or recommendation with its key justification and any unc
 model = "gpt-6.3-astra"
 effort = "medium"
 provider = "sub2api-gpt-only"
-when = "Use for all other parent models and for gpt-6.3-astra below medium."
+when = "Complex analysis, diagnosis, design trade-offs, and independent judgment."
 options = [
-  { id = "deep", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "xhigh", when = "Use when the parent is gpt-6.3-astra at medium or higher." }
+  { id = "deep", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "xhigh", when = "Exceptionally difficult problems, subtle interactions, significant uncertainty, or consequential decisions requiring deeper reasoning." }
 ]
 
 [roles.general]
