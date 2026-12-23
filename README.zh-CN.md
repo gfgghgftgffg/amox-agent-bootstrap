@@ -46,11 +46,13 @@ Codex 安装时会询问是否安装 `de-ai`。Pi 安装时会分别询问是否
 | 仅显式调用 Skills | `anti-defensive-writing`、`amox-grill-me`、`meeting-summary-html`、`gemini-frontend-design` 及三个 `autoresearch-*` 包装文件 |
 | 界面 | `pi-tidy` 启用消息边框、用户消息右对齐（`userMessageAlign: "right"`）与 `syntaxKeyword` 边框色，最终回复沿用包默认样式，并提供工具折叠与 diff；`pi-starline` 提供编辑器与可点击胶囊底栏 |
 | 外观 | 将 Pi 和当前终端都设为 Catppuccin Mocha；使用者自行安装 Maple Mono NF CN 字体并设置 95% 终端不透明度（[外观指南](pi/appearance.zh-CN.md)） |
+| 默认模型 | `sub2api-gpt-only/gpt-6.3-astra` · `medium`。仅机械修改和常规检索路由到 Sol，详见 [routing.toml](pi/routing.toml)。 |
+| 上下文 | 两个 Sub2API 池的新会话默认使用 Pi 文本摘要（provider 0.10.0+）；混合池的[三个模型](pi/models.json)设为 655,360 tokens |
 | 网页搜索 | 优先走 `exa`，遇到指定可恢复错误时回退到 `sub2api-gpt-only`（`gpt-6.2-sol`） |
 | 回复摘要 | `amox-high-level`，通过 `/hl` 或 `+hl` 按需生成 |
 | Task Router | `pi-task-router-lean` 提供 `task_router` 工具、限定工具权限的原生角色模板，以及按需加载的 `/skill:task-routing` 指南。候选模型在 `<agent-dir>/routing.toml` 中配置。 |
 | 持久目标 | `pi-goal-x-lean` 配合 `pi-subagents-lean` 与工作流，仅在执行 `/goal` 时启动 |
-| 会话同步 | `amox-pi-sync`，采用手动模式且仅同步 `sessions` 到[你自己的私有 SSH 仓库](pi/pi-sync-setup.zh-CN.md) |
+| 会话同步 | `amox-pi-sync`，采用手动模式且仅同步 `sessions` 到[你自己的私有 SSH 仓库](pi/pi-sync-setup.zh-CN.md)。推送前自动清理孤立会话，`/delete-session` 不再二次确认。 |
 | Autoresearch | `pi-autoresearch`（`skills: []`），通过仅显式调用的包装文件与 `/autoresearch` 命令暴露 |
 
 包安装顺序与 Skills 部署见 [setup_for_pi.md](setup_for_pi.md)；各模板目标路径与搜索回退细节见 [pi/README.md](pi/README.md)。

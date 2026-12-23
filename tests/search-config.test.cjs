@@ -42,6 +42,7 @@ test('default search route is Exa first with relay-backed OpenAI fallback', () =
   assert.deepEqual(Object.keys(relays), ['sub2api-gpt-only', 'sub2api-mixed']);
   for (const relay of Object.values(relays)) {
     assert.equal(relay.token, 'YOUR_API_KEY');
+    assert.equal(relay.native_compaction, false);
     assert.ok(!relay.serverTools?.responses?.some(tool => tool.type === 'web_search'));
   }
 });

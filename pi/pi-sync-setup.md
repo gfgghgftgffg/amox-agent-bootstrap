@@ -14,9 +14,14 @@ Back up any existing sync config, then deploy [amox-pi-sync.json](amox-pi-sync.j
 | `repoDir` | Dedicated local Git checkout path; replace `{{SYNC_REPO_DIR}}` with an absolute path (typically `<agent-dir>/amox-pi-sync-repo`) |
 | `mode` | `"manual"` (no automatic pull or push on Pi startup) |
 | `paths` | `["sessions"]`, resolved relative to `<agent-dir>` |
+| `bubbleColor` | `"pill"` follows the Starline pill |
+| `pruneOrphanSessionsBeforePush` | `true` automatically prunes eligible orphan subagent sessions and descendants before push |
+| `confirmSessionDelete` | `false` skips the confirmation for `/delete-session`, which removes the current session and its descendants |
 | `retention` | `keepBackups: 20`, `maxAgeDays: 180` under `<agent-dir>/amox-pi-sync-backups`; cleanup runs only after manual preview and confirmation |
 
 Preserve valid existing `repoUrl`, `repoDir`, and timing settings across reruns; every machine shares the same SSH remote while using its own local `repoDir`. If the user has not created the private repository yet, leave `amox-pi-sync.json` pending rather than guessing a URL.
+
+Review both deletion options before the first push. To require manual cleanup and deletion confirmation, set them to `false` and `true`, respectively, in `/sync-settings`. Sync supports both flat and per-parent child directories. Keep `syncedPaths` local to each device.
 
 ## Verify and run sync
 
@@ -29,8 +34,8 @@ Preserve valid existing `repoUrl`, `repoDir`, and timing settings across reruns;
 
 Available commands:
 
-- `/sync-push` — push configured `sessions` files to the private remote.
-- `/sync-pull` — pull remote files into `<agent-dir>`; conflicting local files are backed up to `amox-pi-sync-backups` before replacement, local-only files stay untouched, and active sessions are never overwritten.
+- `/sync-push` — push configured `sessions` files to the private remote. Deletions of previously synced files propagate to the remote; unpulled files are preserved.
+- `/sync-pull` — back up and replace changed files, and back up and remove previously synced files deleted remotely. Never-synced local files and active sessions are protected.
 - `/sync-settings` — edit paths or sync mode, inspect diagnostics, view backups, or run manual backup cleanup.
 
 Check sessions for sensitive tokens and back up local data before pushing or pulling, and avoid pushing from two machines at once. Bootstrap never runs `/sync-push`, `/sync-pull`, `/sync-setup`, or cleanup (`/sync-setup` only writes config and is not needed to verify deployment). Keep real credentials, session files, sync checkouts, and backups out of this repository.

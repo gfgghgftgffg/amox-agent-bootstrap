@@ -31,8 +31,8 @@ Install each package with `pi install npm:<name>` (no `--local`, no version pins
 ### Package notes
 
 - Review the [amox lean extension docs](https://github.com/gfgghgftgffg/amox_pi_extensions_lean). Ask for approval before migrating existing `@ssk_dev` or local facade entries, and remove only replaced registrations so each tool name has one active provider without loading separate upstream engines.
-- Place `pi-goal-x-lean` after `pi-subagents-lean` and do not load upstream `pi-goal-x` alongside it. Only invoke `/goal <objective>` when asked by the user; parent sessions own goals, wait for tracked subagent/workflow deliveries before continuing or completing, and keep goal milestones separate from `todo`.
-- Use a `pi-subagents-lean` release compatible with the Router extension. Router 0.1.1 uses lean engine `0.26.3`.
+- Place `pi-goal-x-lean` after `pi-subagents-lean` and do not load upstream `pi-goal-x` alongside it. Only invoke `/goal <objective>` when asked by the user; parent sessions own goals, wait for tracked subagent/workflow deliveries before continuing or completing, and keep goal milestones separate from `todo`. An active goal can hide the Todo panel in its own terminal. Check `get_goal`, `goal` and `todo` registrations rather than starting a goal to test the UI.
+- Check the active `pi-subagents-lean` runtime, not a specific Lean release number. Router needs the v1 child-context service and an exact stable `@tintinweb/pi-subagents` dependency in `0.26.x` (from `0.26.3`) or `0.27.x`. Resolve the engine from the active Lean package and verify its installed version matches that dependency. Do not add a second engine.
 - Update installed extensions later with `pi update --extensions`.
 
 ## 3. Skills
@@ -58,6 +58,7 @@ Apply these invocation and dependency rules:
 - Set `disable-model-invocation: true` in `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, and `gemini-frontend-design`, including reused copies.
 - Leave `disable-model-invocation` absent or `false` in `create-readme`, `design-taste-frontend` and `humanizer`.
 - Install `amox-grill-me` instead of upstream `grilling` or legacy `grill-me`. On existing setups, back up and remove those replaced Skill copies from active discovery paths while keeping unrelated Skills intact. Do not install or update the upstream Skill alongside `amox-grill-me`.
+- Render [amox-grill-me.md](pi/prompts/amox-grill-me.md) into `<agent-dir>/prompts/amox-grill-me.md` for `/amox-grill-me`. Replace `{{AGENT_DIR}}` with the absolute agent directory using forward slashes and verify the referenced Skill exists.
 - `meeting-summary-html` requires `DASHSCOPE_API_KEY` only for audio/video transcription; text preparation needs no key.
 
 ### Optional add-ons
@@ -65,7 +66,7 @@ Apply these invocation and dependency rules:
 Ask the user separately whether to install `de-ai` and whether to install `amox-pi-freehand`. Install each add-on only after the user opts in to it. Continue the standard setup if either answer is no or missing.
 
 - `de-ai` rewrites documents using third-party translation services. If selected, copy the complete [Skill directory](skills/de-ai/) to `<agent-dir>/skills/de-ai/`, keep `disable-model-invocation: true`, and copy [its Pi prompt](pi/prompts/de-ai.md) to `<agent-dir>/prompts/de-ai.md`. Install the dependencies with the verified `codex` interpreter as described in the [de-ai installation guide](skills/de-ai/README.md#install).
-- `amox-pi-freehand` lets the model shorten or remove earlier messages from its working context and restore original entries. It is enabled by default once installed. If selected, verify Pi is at least 1.8.0 and Node.js is at least 22.19.0, then run `pi install npm:@gfgghgftgffg/amox-pi-freehand`. After reloading Pi, check `/freehand status`.
+- `amox-pi-freehand` lets the model shorten or remove earlier messages from its working context and restore original entries. It is enabled by default once installed. If selected, verify Pi is at least 1.8.0 and Node.js is at least 22.19.0, then run `pi install npm:@gfgghgftgffg/amox-pi-freehand`. After reloading Pi, check `/freehand status`. Freehand can manage compaction independently. To retain Pi compaction and disable Freehand soft-budget reviews and emergency paging, set `manageCompaction: false` in `freehand.json` with user approval.
 
 ### Autoresearch Skills
 
@@ -94,11 +95,11 @@ Deploy the files listed in the [Pi template map](pi/README.md#template-map), mer
 
 Merge [settings.json](pi/settings.json), [pi-btw.json](pi/pi-btw.json), [pi-high-level.json](pi/pi-high-level.json), and [subagents.json](pi/subagents.json):
 
-- Keep `defaultProvider: "sub2api-gpt-only"`, `defaultModel: "gpt-6.3-astra"`, `defaultThinkingLevel: "low"`, and `enabledModels`; report unavailable models rather than substituting others.
+- Keep `defaultProvider: "sub2api-gpt-only"`, `defaultModel: "gpt-6.3-astra"`, `defaultThinkingLevel: "medium"`, and `enabledModels`; report unavailable models rather than substituting others.
 - Keep `pi-btw.json` without a `model` key so `/btw` tracks the active session model.
 - Merge all fields from `pi-high-level.json`, including the summary prompt and waiting animation. Use `sub2api-gpt-only/gpt-6.3-astra` with `thinking: "low"`, `mode: "manual"`, and `timeoutMs: 30000`. Report if that model is unavailable.
 - Enable `defaultTools: ["+codemode"]` (retaining standard tools and default `codemode.mode: "on"`), `hideThinkingBlock: false`, and `theme: "catppuccin-mocha"`.
-- Set `subagents.json` to `fallbackSubagent: "none"`, `strictAgentFiles: true`, and `workflowsEnabled: true`; report any project-level overrides.
+- Set `subagents.json` to `fallbackSubagent: "none"`, `strictAgentFiles: true`, and `workflowsEnabled: true`; report any project-level overrides. With engine 0.27, new persistent child sessions default to per-parent directories. Preserve existing sessions and any explicit `sessionLayout` preference.
 
 ### Interface
 
@@ -115,36 +116,39 @@ Font installation and opacity remain user-managed: `Maple Mono NF CN` at `95%` o
 ### Provider, search, and sync
 
 - **Sub2API**: Merge [sub2api.json](pi/sub2api.json) by provider key (`sub2api-gpt-only` for GPT endpoints, `sub2api-mixed` for mixed pools), preserving existing tokens. Keep `YOUR_API_KEY` where unconfigured and tell the user which local entry needs a token; on legacy single-provider setups, keep `sub2api` and copy its token into a new entry only when confirmed to serve that pool.
-- **Web search**: Deploy [web-search.json](pi/web-search.json) per the [search routing guide](pi/README.md#search-routing) (`exa` first, then `sub2api-gpt-only` via `openaiUseProviderBaseUrl: true`). Preserve unrelated fetch settings and ask before removing conflicting `provider`/`searchProvider` keys or native `serverTools.responses` `web_search` entries.
-- **Pi Sync**: Deploy [amox-pi-sync.json](pi/amox-pi-sync.json) with `mode: "manual"` and `paths: ["sessions"]` following [pi/pi-sync-setup.md](pi/pi-sync-setup.md) ([简体中文](pi/pi-sync-setup.zh-CN.md)). Leave missing SSH remotes pending, and do not run sync transfers, `/sync-setup`, or backup cleanup during bootstrap.
+- **Compaction**: Verify `@indexyz/pi-provider-sub2api` is at least `0.10.0` before applying `native_compaction: false` to both Codex Responses providers. If older, update or report pending. New sessions use Pi text summaries. Existing native checkpoints still require native compaction; `/openai-compress` explicitly requests it. Do not rewrite session history.
+- **Context windows**: Merge [models.json](pi/models.json) by provider and model ID. Set only `providers.sub2api-mixed.modelOverrides.<id>.contextWindow` to `655360` for `deepseek-flash`, `k3.1-pro` and `k3.2-flash`. Preserve other fields, including output limits. These overrides describe the relay, not additional server capacity. Report missing IDs or lower relay limits rather than inventing models.
+- **Web search**: Deploy [web-search.json](pi/web-search.json) per the [search routing guide](pi/README.md#search-routing) (`exa` first, then `sub2api-gpt-only` via `openaiUseProviderBaseUrl: true`). Preserve unrelated fetch settings and ask before removing conflicting `provider`/`searchProvider` keys or native `serverTools.responses` `web_search` entries. Preserve user-defined `customSearchProviders`; migrate obsolete provider names using the installed Web Access guide rather than discarding their settings.
+- **Pi Sync**: Deploy [amox-pi-sync.json](pi/amox-pi-sync.json) with `mode: "manual"` and `paths: ["sessions"]` following [pi/pi-sync-setup.md](pi/pi-sync-setup.md) ([简体中文](pi/pi-sync-setup.zh-CN.md)). Leave missing SSH remotes pending, and do not run sync transfers, `/sync-setup`, or backup cleanup during bootstrap. Explain the [deletion settings](pi/pi-sync-setup.md) before applying them. Preserve existing choices and the device’s `syncedPaths`; never copy a baseline from another device. Do not run `/delete-session` or `/sync-prune`.
 - **Retry**: Use Pi’s built-in retry defaults. Preserve existing user retry settings.
+- **Optional Chrome DevTools**: Only on explicit request with an MCP-capable client, merge [mcp.json](pi/mcp.json) into `<agent-dir>/mcp.json` by server name. This profile uses `npx` to fetch the latest server and can attach to a running browser. Do not start it during setup.
 
 ## 5. Task Router
 
 Use the [npm extension](https://www.npmjs.com/package/@gfgghgftgffg/pi-task-router-lean) installed in section 2. The extension supplies the native agent templates and the on-demand routing Skill.
 
-- Deploy [pi/routing.toml](pi/routing.toml) to `<agent-dir>/routing.toml`. If a file already exists, back it up and preserve custom prompts, roles, candidates, and tool allowlists. When converting a legacy file, carry those settings into the new format and drop the legacy `version`, `profile`, and `[orchestrator]` entries. For custom roles, select a built-in or custom `template` and copy the role prompt into `instructions`. Choose the parent model in Pi via `/model` or `--model`.
+- Deploy [pi/routing.toml](pi/routing.toml) to `<agent-dir>/routing.toml`. Back up existing files. Refresh unchanged bootstrap candidates from the template; preserve custom prompts, roles, candidates and tool allowlists. Ask about ambiguous overrides. The parent defaults to Astra medium; only mechanical coding and routine search use Sol medium. When converting a legacy file, carry those settings into the new format and drop the legacy `version`, `profile`, and `[orchestrator]` entries. For custom roles, select a built-in or custom `template` and copy the role prompt into `instructions`. Choose the parent model in Pi via `/model` or `--model`.
 - Check whether the installed Router supports the top-level `prompt` field. For older versions that reject it, omit the entire `prompt` assignment from the deployed copy and keep the original in the backup. On supported versions, omit the field to inherit the bundled guidance or set `prompt = ""` to disable it. Run `/reload` after editing.
 - Check configured provider/model IDs and thinking levels against Pi's model registry. Report mismatches and preserve candidate settings until replacements are agreed. Keep the search role's `ext:pi-web-access-lean/web_access` selector and keep `ext:builtin:codemode/codemode` scoped to each role's tool allowlist.
 - In the effective `subagents.json`, keep `fallbackSubagent: "none"`. If `packageAgents` is an allowlist, include `@gfgghgftgffg/pi-task-router-lean`. Check project overrides and keep the package's `task-router-native-*` agent types free of local or package duplicates.
 - When upgrading from the legacy Pi installer, back up and move only its generated `agents/tr_*.md` files and `skills/task-routing/` out of Pi's active discovery paths. Keep independently authored content and any Task Router checkout used by Codex.
-- Restart Pi or run `/reload` after deployment. Use `task_router` with `op: "choices"` to inspect roles and candidates, and `op: "help", input: "guide"` or `/skill:task-routing` to read the routing guide.
+- Restart Pi or run `/reload` in every open session after deployment; restart if loaded versions differ from disk. Use `task_router` with `op: "choices"` to inspect roles and candidates, and `op: "help", input: "guide"` or `/skill:task-routing` to read the routing guide. For routed workflows use `task_router` help with `input: "workflow"`. Router no longer edits the ordinary `subagent` tool’s guidance or help. Ordinary `subagent` workflows require an explicit user request.
 
 ## 6. Global instructions
 
 Deploy [pi/AGENTS.md](pi/AGENTS.md) to `<agent-dir>/AGENTS.md` with verified `{{CONDA_PATH}}` and `{{PYTHON_PATH}}` values, preserving unrelated user rules and `AGENTS.override.md`. Do not add a Router block; if an older `pi-task-router:start` / `pi-task-router:end` block is present, remove only that block and keep surrounding text. Use proxy `127.0.0.1:7897` only when present and needed.
 
-After installing or updating `@gfgghgftgffg/pi-task-router-lean`, locate its active package root. Back up its `AGENTS.md` before replacing it with the same rendered [pi/AGENTS.md](pi/AGENTS.md) template. Keep any host-only additions in `<agent-dir>/AGENTS.md`. The shared rules do not change role permissions or delegation limits.
+Leave the installed Router package’s `AGENTS.md` untouched. Routed roles still reference its portable rules; the host file is independent. Never copy machine-specific paths into `node_modules`.
 
 ## 7. Verification
 
-- Verify that the active Router package’s `AGENTS.md` matches the rendered template and both paths resolve on this machine.
+- Verify the rendered `<agent-dir>/AGENTS.md` contains no unresolved placeholders and both executable paths resolve on this machine.
 
 - Check Pi, Node.js, Git, Bash, the `codex` Python 3.12 interpreter, and `pypdf`.
 - Confirm package order in `<agent-dir>/settings.json` and ensure one lean tool registration per tool name.
 - Check all installed Skills, required subdirectories, `disable-model-invocation` flags, single `anti-defensive-writing/SKILL.md` installation, and `meeting-summary-html` text preparation on a temporary local text fixture.
 - Confirm the three `autoresearch-*` wrappers have `disable-model-invocation: true`, resolve valid upstream `SKILL.md` paths with original-directory relative path semantics, pair with `skills: []` in `settings.json`, and did not start an experiment loop.
-- Confirm Pi loads one `task_router` tool and one `/skill:task-routing` guide, then check that `task_router` with `op: "choices"` returns the configured roles and candidates without spawning subagents. Confirm there is no Router block in `<agent-dir>/AGENTS.md`.
+- Confirm Pi loads one `task_router` tool and one `/skill:task-routing` guide, then check that `task_router` with `op: "choices"` returns the configured roles and candidates without spawning subagents. Confirm there is no Router block in `<agent-dir>/AGENTS.md`. Inspect all five roles and eleven candidates. This checks discovery, not live dispatch. Verify the three effective context windows in the model registry when available, without sending prompts.
 - Parse all deployed JSON files; restart Pi to verify `pi-tidy` right-aligned user messages and diffs, `pi-starline` pills, and native queue text, and run `pi --offline --help` to confirm `--hl-model` is registered without making model calls.
 - Verify `catppuccin-mocha` in Pi and `Catppuccin Mocha` in the active terminal profile separately; report both states along with installed, reused, pending, and failed items and any restart instructions.
 

@@ -46,6 +46,7 @@ test('sync and subagents use the current lean configuration', () => {
     repoUrl: 'git@github.com:YOUR_GITHUB_USERNAME/YOUR_PRIVATE_SESSIONS_REPO.git',
     repoDir: '{{SYNC_REPO_DIR}}',
     mode: 'manual', paths: ['sessions'],
+    bubbleColor: 'pill', pruneOrphanSessionsBeforePush: true, confirmSessionDelete: false,
     pullIntervalMinutes: 1440, watchIntervalMs: 10000, pushDebounceMs: 2500,
     retention: { keepBackups: 20, maxAgeDays: 180 },
   });

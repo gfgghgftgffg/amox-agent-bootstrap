@@ -1,0 +1,17 @@
+{
+  "providers": {
+    "sub2api-mixed": {
+      "modelOverrides": {
+        "deepseek-flash": {
+          "contextWindow": 655360
+        },
+        "k3.1-pro": {
+          "contextWindow": 655360
+        },
+        "k3.2-flash": {
+          "contextWindow": 655360
+        }
+      }
+    }
+  }
+}

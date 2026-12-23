@@ -12,14 +12,17 @@ Configuration templates and helper files deployed by [setup_for_pi.md](../setup_
 | [settings.json](settings.json) | Merge template-owned keys into `<agent-dir>/settings.json` |
 | [starline.json](starline.json) | Copy to `<agent-dir>/starline.json` |
 | [themes/catppuccin-mocha.json](themes/catppuccin-mocha.json) | Copy to `<agent-dir>/themes/catppuccin-mocha.json` |
-| [sub2api.json](sub2api.json) | Merge into `<agent-dir>/sub2api.json` by provider name; keep existing tokens |
+| [sub2api.json](sub2api.json) | Merge into `<agent-dir>/sub2api.json` by provider name; keep existing tokens; `native_compaction: false` needs provider 0.10.0+ |
+| [models.json](models.json) | Merge only the three mixed-pool `contextWindow` overrides (655360 tokens) into `<agent-dir>/models.json` |
+| [mcp.json](mcp.json) | Optional Chrome DevTools server; merge only on explicit request with a compatible client |
+| [prompts/amox-grill-me.md](prompts/amox-grill-me.md) | Render `{{AGENT_DIR}}` in `<agent-dir>/prompts/amox-grill-me.md` |
 | [web-search.json](web-search.json) | Copy to `<agent-dir>/web-search.json`; match the GPT-only relay provider name |
 | [read-sub2api-search-key.cjs](read-sub2api-search-key.cjs) | Copy next to deployed `sub2api.json` only when using the [standalone API-key alternative](#standalone-api-key-alternative) |
 | [pi-btw.json](pi-btw.json) | Copy to `<agent-dir>/pi-btw.json` |
 | [pi-high-level.json](pi-high-level.json) | Merge into `<agent-dir>/pi-high-level.json` |
 | [autoresearch-skill.md](autoresearch-skill.md) | Render `<agent-dir>/skills/autoresearch-{create,finalize,hooks}/SKILL.md` ([instructions](../setup_for_pi.md#autoresearch-skills)) |
-| [subagents.json](subagents.json) | Copy to `<agent-dir>/subagents.json` |
-| [amox-pi-sync.json](amox-pi-sync.json) | Copy to `<agent-dir>/amox-pi-sync.json`; fill private SSH URL and absolute checkout path |
+| [subagents.json](subagents.json) | Merge into `<agent-dir>/subagents.json` |
+| [amox-pi-sync.json](amox-pi-sync.json) | Merge into `<agent-dir>/amox-pi-sync.json`; fill private SSH URL and absolute checkout path; preserve device state and review [deletion settings](pi-sync-setup.md) |
 | [routing.toml](routing.toml) | Deploy to `<agent-dir>/routing.toml` for `pi-task-router-lean`, preserving custom routing settings |
 
 Pi setup asks separately about installing `de-ai` and `amox-pi-freehand`. See [Optional add-ons](../setup_for_pi.md#optional-add-ons).

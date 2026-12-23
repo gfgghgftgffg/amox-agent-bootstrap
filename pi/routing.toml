@@ -49,13 +49,13 @@ Escalate material conflicts, missing requirements, or decisions affecting archit
 
 Run targeted checks against the original requirements. Do not weaken assertions, remove coverage, or change expected behavior merely to pass tests. Report changed files, behavioral changes, checks and outcomes, and remaining gaps.
 '''
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 provider = "sub2api-gpt-only"
-effort = "high"
+effort = "medium"
 when = "Routine feature implementation, bug fixes, and refactors with clear requirements."
 options = [
   { id = "mechanical", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "medium", when = "Small, low-risk code edits or mechanical changes with explicit steps." },
-  { id = "complex", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "xhigh", when = "Complex logic, subtle invariants, or coordinated changes across modules." }
+  { id = "complex", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "high", when = "Complex logic, subtle invariants, or coordinated changes across modules." }
 ]
 
 [roles.search]
@@ -73,7 +73,7 @@ provider = "sub2api-gpt-only"
 effort = "medium"
 when = "Repository exploration, file or symbol lookup, call chains, data flow, and focused documentation checks."
 options = [
-  { id = "research", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "high", when = "Open-ended research, comparing multiple sources, or assessing conflicting or incomplete evidence." }
+  { id = "research", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "medium", when = "Open-ended research, comparing multiple sources, or assessing conflicting or incomplete evidence." }
 ]
 
 [roles.verify]
@@ -86,12 +86,12 @@ Use targeted tests, reproduction, static checks, or inspection in proportion to 
 
 Return PASS, FAIL, or INCOMPLETE with findings, evidence, checks performed, and unverified acceptance criteria. Flag security, data integrity, concurrency, or unresolved design risks for the parent's judgment. Do not invent extra requirements, run unrelated audits, or delegate further.
 '''
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 provider = "sub2api-gpt-only"
-effort = "xhigh"
+effort = "medium"
 when = "Routine code and behavior changes with clear criteria, including mechanical edits, targeted bug fixes, and regression checks."
 options = [
-  { id = "risky", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "xhigh", when = "Security, permissions, concurrency, data integrity, subtle regressions, or complex cross-component interactions." }
+  { id = "risky", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "high", when = "Security, permissions, concurrency, data integrity, subtle regressions, or complex cross-component interactions." }
 ]
 
 [roles.reasoning]
@@ -103,7 +103,7 @@ Analyze the problem independently, considering the available evidence, constrain
 Give a clear conclusion or recommendation with its key justification and any uncertainty that could change the decision. Leave broad research and implementation to the parent.
 '''
 model = "gpt-6.3-astra"
-effort = "medium"
+effort = "high"
 provider = "sub2api-gpt-only"
 when = "Complex analysis, diagnosis, design trade-offs, and independent judgment."
 options = [
@@ -118,10 +118,10 @@ Complete bounded tasks that need no specialist, including basic software chores,
 
 For writing and synthesis, consult the relevant supplied originals and preserve attribution, qualifications, and uncertainty. Return the result or artifact location, any changes and checks, and material limitations.
 '''
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 provider = "sub2api-gpt-only"
 effort = "medium"
 when = "Straightforward software or non-software tasks, organizing information, and structured processing."
 options = [
-  { id = "complex", model = "gpt-6.2-sol", provider = "sub2api-gpt-only", effort = "high", when = "High-quality writing, nuanced editing, or complex synthesis of supplied information." }
+  { id = "complex", model = "gpt-6.3-astra", provider = "sub2api-gpt-only", effort = "high", when = "High-quality writing, nuanced editing, or complex synthesis of supplied information." }
 ]

@@ -18,7 +18,7 @@
   ],
   "defaultProvider": "sub2api-gpt-only",
   "defaultModel": "gpt-6.3-astra",
-  "defaultThinkingLevel": "low",
+  "defaultThinkingLevel": "medium",
   "enabledModels": ["sub2api-gpt-only/*", "sub2api-mixed/*"],
   "tuiMode": "fullscreen",
   "theme": "catppuccin-mocha",

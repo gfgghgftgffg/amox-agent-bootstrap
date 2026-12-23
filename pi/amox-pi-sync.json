@@ -3,6 +3,9 @@
   "repoUrl": "git@github.com:YOUR_GITHUB_USERNAME/YOUR_PRIVATE_SESSIONS_REPO.git",
   "repoDir": "{{SYNC_REPO_DIR}}",
   "mode": "manual",
+  "bubbleColor": "pill",
+  "pruneOrphanSessionsBeforePush": true,
+  "confirmSessionDelete": false,
   "paths": [
     "sessions"
   ],

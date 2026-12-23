@@ -47,11 +47,13 @@ Codex setup asks whether to install `de-ai`. Pi setup asks separately about `de-
 | Explicit-only Skills | `anti-defensive-writing`, `amox-grill-me`, `meeting-summary-html`, `gemini-frontend-design`, and three `autoresearch-*` wrappers |
 | Interface | `pi-tidy` frames messages, right-aligns user prompts (`userMessageAlign: "right"`) with a `syntaxKeyword` border, uses the package default for final replies, and renders tool diffs; `pi-starline` provides the editor and clickable pill footer |
 | Appearance | Applies Catppuccin Mocha to both Pi and the active terminal profile; user-installed Maple Mono NF CN font and 95% terminal opacity ([appearance guide](pi/appearance.md)) |
+| Default model | `sub2api-gpt-only/gpt-6.3-astra` · `medium`. Only mechanical coding and routine search route to Sol; see [routing.toml](pi/routing.toml). |
+| Context | Pi text summaries for new sessions on both Sub2API pools (provider 0.10.0+); [655,360-token overrides](pi/models.json) for three mixed-pool models |
 | Web search | Routes `exa` first, falling back to `sub2api-gpt-only` (`gpt-6.2-sol`) on configured recoverable errors |
 | Reply summaries | `amox-high-level` on demand via `/hl` or `+hl` |
 | Task Router | `pi-task-router-lean` provides `task_router`, native role templates with scoped tools, and the on-demand `/skill:task-routing` guide. Configure candidates in `<agent-dir>/routing.toml`. |
 | Persistent goals | `pi-goal-x-lean` paired with `pi-subagents-lean` workflows, started only on `/goal` |
-| Session sync | `amox-pi-sync` in manual `sessions`-only mode using [your private SSH repository](pi/pi-sync-setup.md) |
+| Session sync | `amox-pi-sync` in manual `sessions`-only mode using [your private SSH repository](pi/pi-sync-setup.md). Push prunes orphan sessions; `/delete-session` skips confirmation. |
 | Autoresearch | `pi-autoresearch` (`skills: []`) exposed via explicit-only Skill wrappers and `/autoresearch` |
 
 See [setup_for_pi.md](setup_for_pi.md) for package order and Skill installation, and [pi/README.md](pi/README.md) for template targets and search fallback rules.

@@ -33,6 +33,9 @@ test('Pi setup uses the npm Router and preserves the Codex installer', () => {
     'op: "choices"', '/skill:task-routing', 'Do not add a Router block',
   ]) assert.ok(guide.includes(value), value);
   assert.doesNotMatch(guide, /cli\.mjs|--host pi|<router-checkout>/);
+  assert.match(guide, /Router package’s \x60AGENTS\.md\x60 untouched/);
+  assert.doesNotMatch(guide, /matches the rendered template|Router 0\.1\.1/);
+  assert.match(guide, /v1 child-context service/);
   const routing = read('pi/routing.toml');
   assert.doesNotMatch(routing, /^(?:version|profile)\s*=|^\[orchestrator\]/m);
   for (const name of ['coding', 'search', 'verify', 'reasoning', 'general']) {
