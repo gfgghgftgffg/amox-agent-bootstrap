@@ -63,10 +63,10 @@ Apply these invocation and dependency rules:
 
 ### Optional add-ons
 
-Ask the user separately whether to install `de-ai` and whether to install `amox-pi-freehand`. Install each add-on only after the user opts in to it. Continue the standard setup if either answer is no or missing.
+Ask whether to install `de-ai`. Install it only with explicit approval. Otherwise continue the standard setup.
 
 - `de-ai` rewrites documents using third-party translation services. If selected, copy the complete [Skill directory](skills/de-ai/) to `<agent-dir>/skills/de-ai/`, keep `disable-model-invocation: true`, and copy [its Pi prompt](pi/prompts/de-ai.md) to `<agent-dir>/prompts/de-ai.md`. Install the dependencies with the verified `codex` interpreter as described in the [de-ai installation guide](skills/de-ai/README.md#install).
-- `amox-pi-freehand` lets the model shorten or remove earlier messages from its working context and restore original entries. It is enabled by default once installed. If selected, verify Pi is at least 1.8.0 and Node.js is at least 22.19.0, then run `pi install npm:@gfgghgftgffg/amox-pi-freehand`. After reloading Pi, check `/freehand status`. Freehand can manage compaction independently. To retain Pi compaction and disable Freehand soft-budget reviews and emergency paging, set `manageCompaction: false` in `freehand.json` with user approval.
+
 
 ### Autoresearch Skills
 

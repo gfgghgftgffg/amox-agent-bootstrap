@@ -35,7 +35,7 @@
 
 [setup_for_pi.md](setup_for_pi.md) 负责安装 Pi 扩展、Skills、Task Router、Python 依赖及 [pi/ 配置模板](pi/README.md)。需要 Pi `>=1.7.0 <2.0.0`、Node.js `>=22.19` 和 Bash。Agent 会在安装前核对上游版本要求。
 
-Codex 安装时会询问是否安装 `de-ai`。Pi 安装时会分别询问是否安装 `de-ai` 和 `amox-pi-freehand`。每项都需用户明确同意。
+Codex 和 Pi 仅在用户明确同意后安装 `de-ai`。
 
 ## Pi 默认配置
 

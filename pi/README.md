@@ -25,7 +25,7 @@ Configuration templates and helper files deployed by [setup_for_pi.md](../setup_
 | [amox-pi-sync.json](amox-pi-sync.json) | Merge into `<agent-dir>/amox-pi-sync.json`; fill private SSH URL and absolute checkout path; preserve device state and review [deletion settings](pi-sync-setup.md) |
 | [routing.toml](routing.toml) | Deploy to `<agent-dir>/routing.toml` for `pi-task-router-lean`, preserving custom routing settings |
 
-Pi setup asks separately about installing `de-ai` and `amox-pi-freehand`. See [Optional add-ons](../setup_for_pi.md#optional-add-ons).
+Pi setup asks whether to install `de-ai`. See [Optional add-ons](../setup_for_pi.md#optional-add-ons).
 
 ## Interface
 

@@ -36,7 +36,7 @@ that still needs my input.
 
 [setup_for_pi.md](setup_for_pi.md) installs Pi extensions, Skills, Task Router, Python dependencies, and the [pi/ templates](pi/README.md). The guide requires Pi `>=1.7.0 <2.0.0`, Node.js `>=22.19`, and Bash. The agent verifies upstream requirements before installation.
 
-Codex setup asks whether to install `de-ai`. Pi setup asks separately about `de-ai` and `amox-pi-freehand`. Each requires an explicit opt-in.
+Codex and Pi install `de-ai` only with explicit approval.
 
 ## Pi defaults
 
