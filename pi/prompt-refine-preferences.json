@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "id": "prompt-better",
+      "version": 2,
+      "name": "prompt-better",
+      "body": "I want a deeper version of the user's request, not a bigger one.\n\nBefore rewriting, consider:\n1. What would a top professional in this field do here that the user hasn't explicitly asked for?\n2. What primary sources or raw materials would they start from instead of relying on summaries or interpretations?\n3. What specific methods and tools would they use?\n4. What independent evidence would demonstrate that the result is correct, beyond the judgment of the user or the agent itself?\n\nUse these considerations to improve the request where they materially contribute to the user's original goal. Preserve the user's intent, scope, constraints, voice, and degree of certainty.\n\nDo not invent facts, assume unverified details, introduce unnecessary requirements, or expand the scope of the task. When investigation is needed, express it as a requirement for the executing agent rather than pretending it has already been performed.\n\nScale the depth of the rewrite to the complexity and importance of the task. Keep simple requests simple. Write the result in the user's language and voice, ready to send as their own request.",
+      "metadata": {
+        "description": "加深任务而不扩大范围：专业遗漏、原始材料、方法工具和独立验证。",
+        "kind": "rewrite",
+        "activation": "manual"
+      }
+    }
+  ]
+}

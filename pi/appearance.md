@@ -7,6 +7,7 @@ Bootstrap applies Catppuccin Mocha to both Pi and the active terminal profile. P
 | Setting | Target value | Owner |
 | --- | --- | --- |
 | Pi theme | [catppuccin-mocha.json](themes/catppuccin-mocha.json) (`theme: "catppuccin-mocha"`) | Bootstrap |
+| [Starline](starline.json) footer | `pill.overflow: "wrap"` uses up to three rows before collapsing extra pills into `+N` | Bootstrap |
 | Terminal color scheme | Catppuccin Mocha from [official terminal ports](https://catppuccin.com/ports/) | Bootstrap |
 | Font | Maple Mono NF CN (`MapleMono-NF-CN-unhinted.zip` from [Maple Font releases](https://github.com/subframe7536/maple-font/releases/latest)) | User |
 | Background opacity | 95% (`0.95` on a `0–1` scale, 5% transparency) | User |

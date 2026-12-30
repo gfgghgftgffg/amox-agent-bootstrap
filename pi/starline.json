@@ -24,6 +24,7 @@
       "context",
       "extensionStatus"
     ],
+    "overflow": "wrap",
     "separator": "powerline",
     "bold": true,
     "caps": "round",

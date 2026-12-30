@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "model": {
+    "provider": "sub2api-gpt-only",
+    "id": "gpt-6.3-astra"
+  },
+  "thinkingLevel": "medium"
+}

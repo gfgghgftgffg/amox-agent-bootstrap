@@ -13,13 +13,16 @@ Configuration templates and helper files deployed by [setup_for_pi.md](../setup_
 | [starline.json](starline.json) | Copy to `<agent-dir>/starline.json` |
 | [themes/catppuccin-mocha.json](themes/catppuccin-mocha.json) | Copy to `<agent-dir>/themes/catppuccin-mocha.json` |
 | [sub2api.json](sub2api.json) | Merge into `<agent-dir>/sub2api.json` by provider name; keep existing tokens; `native_compaction: false` needs provider 0.10.0+ |
-| [models.json](models.json) | Merge only the three mixed-pool `contextWindow` overrides (655360 tokens) into `<agent-dir>/models.json` |
+| [models.json](models.json) | Merge three mixed-pool context windows (655360 tokens) and seven reference cost estimates by provider and model ID. Preserve unrelated overrides and custom rates. |
 | [mcp.json](mcp.json) | Optional Chrome DevTools server; merge only on explicit request with a compatible client |
 | [prompts/amox-grill-me.md](prompts/amox-grill-me.md) | Render `{{AGENT_DIR}}` in `<agent-dir>/prompts/amox-grill-me.md` |
 | [web-search.json](web-search.json) | Copy to `<agent-dir>/web-search.json`; match the GPT-only relay provider name |
 | [read-sub2api-search-key.cjs](read-sub2api-search-key.cjs) | Copy next to deployed `sub2api.json` only when using the [standalone API-key alternative](#standalone-api-key-alternative) |
 | [pi-btw.json](pi-btw.json) | Copy to `<agent-dir>/pi-btw.json` |
 | [pi-high-level.json](pi-high-level.json) | Merge into `<agent-dir>/pi-high-level.json` |
+| [prompt-refine.json](prompt-refine.json) | Merge the rewrite model and thinking level into `<agent-dir>/prompt-refine.json` |
+| [prompt-refine-preferences.json](prompt-refine-preferences.json) | Merge the `prompt-better` entry by ID into the same file under `<agent-dir>` |
+| [prompt-refine-global-preference-defaults.json](prompt-refine-global-preference-defaults.json) | Enable `global:prompt-better` and `builtin:review-points` without duplicating existing keys |
 | [autoresearch-skill.md](autoresearch-skill.md) | Render `<agent-dir>/skills/autoresearch-{create,finalize,hooks}/SKILL.md` ([instructions](../setup_for_pi.md#autoresearch-skills)) |
 | [subagents.json](subagents.json) | Merge into `<agent-dir>/subagents.json` |
 | [amox-pi-sync.json](amox-pi-sync.json) | Merge into `<agent-dir>/amox-pi-sync.json`; fill private SSH URL and absolute checkout path; preserve device state and review [deletion settings](pi-sync-setup.md) |
@@ -32,7 +35,7 @@ Pi setup asks whether to install `de-ai`. See [Optional add-ons](../setup_for_pi
 Deploy [settings.json](settings.json), [starline.json](starline.json), and [themes/catppuccin-mocha.json](themes/catppuccin-mocha.json) using the [interface steps](../setup_for_pi.md#interface) and [package order](../setup_for_pi.md#2-packages):
 
 - `pi-tidy` enables `frameMessages: true`, right-aligns user messages (`userMessageAlign: "right"`) with `messageBorderColors.user: "syntaxKeyword"`, and omits `finalReplyStyle` so final replies use the package default.
-- `pi-starline` renders Nerd Font pills, compact editor padding (`editorPaddingY: 0`), full working directory paths, automatic thinking colors, and a right-side `pi-sync` pill.
+- `pi-starline` renders Nerd Font pills with `pill.overflow: "wrap"`, compact editor padding (`editorPaddingY: 0`), full working directory paths, automatic thinking colors, and a right-side `pi-sync` pill.
 - Apply Catppuccin Mocha to both Pi and the active terminal profile following [appearance.md](appearance.md) ([简体中文](appearance.zh-CN.md)). Font installation (`Maple Mono NF CN`) and terminal background opacity (`95%`) stay with the user.
 
 ## Search routing

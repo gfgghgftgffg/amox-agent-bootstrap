@@ -1,5 +1,7 @@
 {
   "fallbackSubagent": "none",
+  "maxConcurrent": 50,
+  "showModel": true,
   "strictAgentFiles": true,
   "workflowsEnabled": true
 }

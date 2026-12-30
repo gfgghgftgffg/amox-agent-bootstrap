@@ -7,6 +7,7 @@ Bootstrap 会将 Pi 和当前终端都设为 Catppuccin Mocha。Pi 主题与终�
 | 配置项 | 目标值 | 负责方 |
 | --- | --- | --- |
 | Pi 主题 | [catppuccin-mocha.json](themes/catppuccin-mocha.json)（`theme: "catppuccin-mocha"`） | Bootstrap |
+| [Starline](starline.json) 底栏 | `pill.overflow: "wrap"` 最多换成三行，仍放不下的胶囊折叠为 `+N` | Bootstrap |
 | 终端配色方案 | Catppuccin Mocha（见[官方终端适配目录](https://catppuccin.com/ports/)） | Bootstrap |
 | 终端字体 | Maple Mono NF CN（从 [Maple Font 发布页](https://github.com/subframe7536/maple-font/releases/latest) 下载 `MapleMono-NF-CN-unhinted.zip`） | 使用者 |
 | 背景不透明度 | 95%（0–1 比例填 `0.95`，即 5% 透明度） | 使用者 |

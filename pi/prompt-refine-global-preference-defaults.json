@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "preferences": [
+    "global:prompt-better",
+    "builtin:review-points"
+  ]
+}

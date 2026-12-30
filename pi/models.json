@@ -3,13 +3,85 @@
     "sub2api-mixed": {
       "modelOverrides": {
         "deepseek-flash": {
-          "contextWindow": 655360
+          "contextWindow": 655360,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
+          }
         },
         "k3.1-pro": {
-          "contextWindow": 655360
+          "contextWindow": 655360,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.2,
+            "cacheWrite": 2
+          }
         },
         "k3.2-flash": {
-          "contextWindow": 655360
+          "contextWindow": 655360,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
+          }
+        },
+        "deepseek-flash-uncensored": {
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
+          }
+        },
+        "kimi-k3.2-flash": {
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
+          }
+        }
+      }
+    },
+    "sub2api-gpt-only": {
+      "modelOverrides": {
+        "gpt-6.2-sol": {
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5,
+            "tiers": [
+              {
+                "inputTokensAbove": 272000,
+                "input": 4,
+                "output": 15,
+                "cacheRead": 0.2,
+                "cacheWrite": 5
+              }
+            ]
+          }
+        },
+        "gpt-6.3-astra": {
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 10,
+            "tiers": [
+              {
+                "inputTokensAbove": 272000,
+                "input": 16,
+                "output": 60,
+                "cacheRead": 0.8,
+                "cacheWrite": 20
+              }
+            ]
+          }
         }
       }
     }

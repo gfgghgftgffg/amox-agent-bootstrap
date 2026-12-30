@@ -51,6 +51,8 @@ Codex and Pi install `de-ai` only with explicit approval.
 | Context | Pi text summaries for new sessions on both Sub2API pools (provider 0.10.0+); [655,360-token overrides](pi/models.json) for three mixed-pool models |
 | Web search | Routes `exa` first, falling back to `sub2api-gpt-only` (`gpt-6.2-sol`) on configured recoverable errors |
 | Reply summaries | `amox-high-level` on demand via `/hl` or `+hl` |
+| Prompt refinement | `pi-prompt-refine` with Astra (medium), `prompt-better` and Review Points enabled by default |
+| Cost estimates | Five mixed-pool models plus GPT-6.2 Sol and GPT-6.3 Astra with long-context rates |
 | Task Router | `pi-task-router-lean` provides `task_router`, native role templates with scoped tools, and the on-demand `/skill:task-routing` guide. Configure candidates in `<agent-dir>/routing.toml`. |
 | Persistent goals | `pi-goal-x-lean` paired with `pi-subagents-lean` workflows, started only on `/goal` |
 | Session sync | `amox-pi-sync` in manual `sessions`-only mode using [your private SSH repository](pi/pi-sync-setup.md). Push prunes orphan sessions; `/delete-session` skips confirmation. |

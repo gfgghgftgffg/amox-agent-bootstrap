@@ -11,12 +11,35 @@ test('Pi defaults and mixed-pool overrides are scoped to the intended models', (
   assert.equal(settings.defaultModel, 'gpt-6.3-astra');
   assert.equal(settings.defaultThinkingLevel, 'medium');
   assert.equal(JSON.parse(read('pi-high-level.json')).thinking, 'low');
-  const window = { contextWindow: 655360 };
-  assert.deepEqual(JSON.parse(read('models.json')), {
-    providers: { 'sub2api-mixed': { modelOverrides: {
-      'deepseek-flash': window, 'k3.1-pro': window, 'k3.2-flash': window,
-    } } },
+  const { providers } = JSON.parse(read('models.json'));
+  const flash = { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0.3 };
+  const standard = { contextWindow: 655360, cost: flash };
+  assert.deepEqual(providers['sub2api-mixed'].modelOverrides, {
+    'deepseek-flash': standard, 'k3.2-flash': standard,
+    'k3.1-pro': { contextWindow: 655360, cost: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 } },
+    'deepseek-flash-uncensored': { cost: flash }, 'kimi-k3.2-flash': { cost: flash },
   });
+  const gpt = providers['sub2api-gpt-only'].modelOverrides;
+  assert.deepEqual(Object.keys(gpt).sort(), ['gpt-6.2-sol', 'gpt-6.3-astra']);
+  for (const [id, factor] of [['gpt-6.2-sol', 1], ['gpt-6.3-astra', 4]]) {
+    assert.deepEqual(gpt[id].cost, {
+      input: 2 * factor, output: 10 * factor, cacheRead: 0.1 * factor, cacheWrite: 2.5 * factor,
+      tiers: [{ inputTokensAbove: 272000, input: 4 * factor, output: 15 * factor,
+        cacheRead: 0.2 * factor, cacheWrite: 5 * factor }],
+    });
+  }
+});
+
+test('Prompt Refine defaults resolve to the shipped rewrite and built-in review', () => {
+  const config = JSON.parse(read('prompt-refine.json'));
+  assert.deepEqual(config.model, { provider: 'sub2api-gpt-only', id: 'gpt-6.3-astra' });
+  assert.equal(config.thinkingLevel, 'medium');
+  const { entries } = JSON.parse(read('prompt-refine-preferences.json'));
+  assert.deepEqual(entries.map(entry => entry.id), ['prompt-better']);
+  assert.equal(entries[0].metadata.kind, 'rewrite');
+  assert.ok(entries[0].body.trim());
+  assert.deepEqual(JSON.parse(read('prompt-refine-global-preference-defaults.json')).preferences,
+    ['global:prompt-better', 'builtin:review-points']);
 });
 
 test('the five roles select the intended model and effort for every candidate', () => {

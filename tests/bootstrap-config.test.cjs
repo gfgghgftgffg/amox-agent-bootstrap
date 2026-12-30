@@ -24,6 +24,7 @@ test('codemode is additive and does not hide direct tools', () => {
     { source: 'npm:pi-autoresearch', skills: [] },
     'npm:@gfgghgftgffg/amox-pi-sync',
     'npm:@gfgghgftgffg/amox-high-level',
+    'npm:pi-prompt-refine',
   ]);
   assert.equal(settings.theme, 'catppuccin-mocha');
   assert.equal(settings.hideThinkingBlock, false);
@@ -38,7 +39,7 @@ test('codemode is additive and does not hide direct tools', () => {
 
 test('sync and subagents use the current lean configuration', () => {
   assert.deepEqual(JSON.parse(read('pi/subagents.json')), {
-    fallbackSubagent: 'none', strictAgentFiles: true, workflowsEnabled: true,
+    fallbackSubagent: 'none', maxConcurrent: 50, showModel: true, strictAgentFiles: true, workflowsEnabled: true,
   });
   const sync = JSON.parse(read('pi/amox-pi-sync.json'));
   assert.deepEqual(sync, {
@@ -115,6 +116,7 @@ test('all Markdown links resolve to existing local documents', () => {
 
 test('Starline references the sync command and defined palette colors', () => {
   const c = JSON.parse(read('pi/starline.json'));
+  assert.equal(c.pill.overflow, 'wrap');
   assert.equal(c.extensionStatuses.commands['pi-sync'], '/sync-settings');
   for (const value of [...Object.values(c.colors ?? {}), ...Object.values(c.extensionStatuses.colors ?? {})]) {
     for (const [, name] of value.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)/g)) {

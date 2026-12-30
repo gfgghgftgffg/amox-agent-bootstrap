@@ -50,6 +50,8 @@ Codex 和 Pi 仅在用户明确同意后安装 `de-ai`。
 | 上下文 | 两个 Sub2API 池的新会话默认使用 Pi 文本摘要（provider 0.10.0+）；混合池的[三个模型](pi/models.json)设为 655,360 tokens |
 | 网页搜索 | 优先走 `exa`，遇到指定可恢复错误时回退到 `sub2api-gpt-only`（`gpt-6.2-sol`） |
 | 回复摘要 | `amox-high-level`，通过 `/hl` 或 `+hl` 按需生成 |
+| 提示词优化 | `pi-prompt-refine` 使用 Astra（medium），默认启用 `prompt-better` 和 Review Points |
+| 费用估算 | 5 个混合池模型，以及支持长上下文阶梯价格的 GPT-6.2 Sol 和 GPT-6.3 Astra |
 | Task Router | `pi-task-router-lean` 提供 `task_router` 工具、限定工具权限的原生角色模板，以及按需加载的 `/skill:task-routing` 指南。候选模型在 `<agent-dir>/routing.toml` 中配置。 |
 | 持久目标 | `pi-goal-x-lean` 配合 `pi-subagents-lean` 与工作流，仅在执行 `/goal` 时启动 |
 | 会话同步 | `amox-pi-sync`，采用手动模式且仅同步 `sessions` 到[你自己的私有 SSH 仓库](pi/pi-sync-setup.zh-CN.md)。推送前自动清理孤立会话，`/delete-session` 不再二次确认。 |
