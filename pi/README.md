@@ -13,7 +13,7 @@ Configuration templates and helper files deployed by [setup_for_pi.md](../setup_
 | [starline.json](starline.json) | Copy to `<agent-dir>/starline.json` |
 | [themes/catppuccin-mocha.json](themes/catppuccin-mocha.json) | Copy to `<agent-dir>/themes/catppuccin-mocha.json` |
 | [sub2api.json](sub2api.json) | Merge into `<agent-dir>/sub2api.json` by provider name; keep existing tokens; `native_compaction: false` needs provider 0.10.0+ |
-| [models.json](models.json) | Merge three mixed-pool context windows (655360 tokens) and seven reference cost estimates by provider and model ID. Preserve unrelated overrides and custom rates. |
+| [models.json](models.json) | Merge three mixed-pool context windows (655360 tokens) and five reference cost estimates by provider and model ID. Preserve unrelated overrides and custom rates. |
 | [mcp.json](mcp.json) | Optional Chrome DevTools server; merge only on explicit request with a compatible client |
 | [prompts/amox-grill-me.md](prompts/amox-grill-me.md) | Render `{{AGENT_DIR}}` in `<agent-dir>/prompts/amox-grill-me.md` |
 | [web-search.json](web-search.json) | Copy to `<agent-dir>/web-search.json`; match the GPT-only relay provider name |

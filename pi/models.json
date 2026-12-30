@@ -28,22 +28,6 @@
             "cacheRead": 0.006,
             "cacheWrite": 0.3
           }
-        },
-        "deepseek-flash-uncensored": {
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.006,
-            "cacheWrite": 0.3
-          }
-        },
-        "kimi-k3.2-flash": {
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.006,
-            "cacheWrite": 0.3
-          }
         }
       }
     },

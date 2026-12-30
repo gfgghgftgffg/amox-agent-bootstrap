@@ -17,7 +17,6 @@ test('Pi defaults and mixed-pool overrides are scoped to the intended models', (
   assert.deepEqual(providers['sub2api-mixed'].modelOverrides, {
     'deepseek-flash': standard, 'k3.2-flash': standard,
     'k3.1-pro': { contextWindow: 655360, cost: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 } },
-    'deepseek-flash-uncensored': { cost: flash }, 'kimi-k3.2-flash': { cost: flash },
   });
   const gpt = providers['sub2api-gpt-only'].modelOverrides;
   assert.deepEqual(Object.keys(gpt).sort(), ['gpt-6.2-sol', 'gpt-6.3-astra']);
